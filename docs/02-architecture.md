@@ -65,7 +65,9 @@ Visitors go to Login. A wrong role sees Access Denied. Next.js guards pages for 
 
 ```
 KipClin/             backend (Express API)
-  src/api/server.ts  entry point; more files are added one step at a time
+  src/app.ts         Express setup: middleware, routes, errors
+  src/server.ts      entry point that starts the server
+  src/routes/        API routes, mounted at /api/v1
   docs/
   package.json       scripts and dependencies
   tsconfig.json      TypeScript settings

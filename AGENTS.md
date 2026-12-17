@@ -32,9 +32,9 @@ TypeScript, Express 5, MongoDB with Mongoose, Better Auth, Next.js (App Router),
 
 ## Current state
 
-- Backend: `src/api/server.ts` has a basic Express server with `GET /api/v1/health`.
+- Backend: `src/app.ts` sets up Express (JSON, `GET /`, 404 and error handling); `src/routes/index.ts` holds the `/api/v1` routes (`GET /health`); `src/server.ts` starts it.
 - `package.json` and `tsconfig.json` are in the project root.
-- Not started: database, authentication, frontend (a separate project folder), `.gitignore`, Git repository.
+- Not started: database, authentication, frontend (a separate project folder).
 
 Keep this section up to date after each step.
 

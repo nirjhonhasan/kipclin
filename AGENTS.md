@@ -1,0 +1,66 @@
+# AGENTS.md
+
+Instructions for AI coding agents working on this project.
+
+## Project
+
+**KipClin** is a Smart Waste Collection & Recycling Platform with three roles: Customer, Operator and Admin. Features and business rules follow the assignment PDF in `docs/`.
+
+## Working rules
+
+1. Go step by step. Do only the step that was asked for.
+2. Do not write code until the owner asks for it.
+3. Keep the structure small. Create a file or folder only when it is needed; no empty placeholders.
+4. The owner reviews each step before the next one starts.
+5. Update the documents when a decision changes.
+
+## Read before coding
+
+| Document | Covers |
+|---|---|
+| [docs/01-requirements.md](docs/01-requirements.md) | features, business rules, approved decisions |
+| [docs/02-architecture.md](docs/02-architecture.md) | stack, authentication, security, environment variables |
+| [docs/03-database-design.md](docs/03-database-design.md) | collections and indexes |
+| [docs/04-workflows.md](docs/04-workflows.md) | status changes and payment flow |
+| [docs/05-api-design.md](docs/05-api-design.md) | endpoints and error codes |
+| [docs/06-ui-plan.md](docs/06-ui-plan.md) | design and pages |
+| [docs/07-development-plan.md](docs/07-development-plan.md) | build order and tests |
+
+## Stack
+
+TypeScript, Express 5, MongoDB with Mongoose, Better Auth, Next.js (App Router), Tailwind CSS, ShadCN UI, SSLCommerz, Google Gemini, Cloudinary.
+
+## Current state
+
+- Backend: `src/api/server.ts` has a basic Express server with `GET /api/v1/health`.
+- `package.json` and `tsconfig.json` are in the project root.
+- Not started: database, authentication, frontend (a separate project folder), `.gitignore`, Git repository.
+
+Keep this section up to date after each step.
+
+## Commands
+
+Run from the project root.
+
+| Command | Purpose |
+|---|---|
+| `npm run dev` | run the server with restart on changes (port 8000) |
+| `npm run typecheck` | check types |
+| `npm run build` | type check only, because `tsconfig.json` sets `noEmit` |
+| `npm start` | run the server; Node executes the TypeScript directly |
+
+## Code conventions
+
+- ES modules. Relative imports include the `.ts` ending.
+- Node runs the TypeScript directly in development, so avoid `enum`, `namespace` and constructor parameter properties.
+- Use `import type` for type-only imports.
+- API routes start with `/api/v1`; responses include `success`.
+
+## Rules that must not break
+
+- Secrets stay in environment variables and are never committed.
+- Fees are calculated on the backend from prices saved on the request.
+- A payment becomes PAID only after SSLCommerz server-side verification.
+- Request status and payment status are separate fields.
+- Express checks role and ownership on every protected request.
+- The AI assistant never invents records, payments or statistics.

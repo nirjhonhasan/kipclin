@@ -25,9 +25,9 @@ app.use((req, res) => {
 
 
 const errorHandler: ErrorRequestHandler = (error, _req, res, _next) => {
-  console.error(error);
-
   const status = error.status ?? 500;
+  if (status >= 500) console.error(error);
+
   res.status(status).json({
     success: false,
     message: status < 500 ? error.message : "Something went wrong",

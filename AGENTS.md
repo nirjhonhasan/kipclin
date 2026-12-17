@@ -32,9 +32,12 @@ TypeScript, Express 5, MongoDB with Mongoose, Better Auth, Next.js (App Router),
 
 ## Current state
 
-- Backend: `src/app.ts` sets up Express (JSON, `GET /`, 404 and error handling); `src/routes/index.ts` holds the `/api/v1` routes (`GET /health`, `GET /categories`); features live in `src/modules/<name>/` as model, service, controller and route files (`category` uses sample data); `src/server.ts` starts it.
+- Backend: the APIs of [docs/05-api-design.md](docs/05-api-design.md) exist in `src/modules/<name>/`, connected in `src/routes/index.ts`. Data is sample data in memory and resets on restart.
+- No login or role checks yet: fixed sample users stand in, and the server listens on `localhost` only. Add authentication before any deployment.
+- Placeholders that answer 501: payment (`pay` and SSLCommerz callbacks), `/uploads`, `/ai/chat`.
+- Operator create, update and delete belong to the future Next.js app.
 - `package.json` and `tsconfig.json` are in the project root.
-- Not started: database, authentication, frontend (a separate project folder).
+- Not started: database, authentication, payment, uploads, AI, pagination for lists other than requests, frontend (a separate project folder).
 
 Keep this section up to date after each step.
 

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="144" height="144" viewBox="0 0 72 72" role="img" aria-label="KipClin">
+  <rect width="72" height="72" rx="20" fill="#A3E635"/>
+  <path d="M5 30H12M7 38H12M10 46H14" stroke="#3F6212" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M22 61C23 50 16 42 16 29a21 21 0 0 1 42 0C58 46 42 58 22 61Z" fill="#1A2E05"/>
+  <g>
+    <path d="M37.00 18.00A11 11 0 0 1 47.20 24.88" fill="none" stroke="#A3E635" stroke-width="3.6" stroke-linecap="round"/>
+    <path d="M50.52 22.98L47.83 30.91L43.58 26.07Z" fill="#A3E635"/>
+    <path d="M46.53 34.50A11 11 0 0 1 35.47 39.89" fill="none" stroke="#A3E635" stroke-width="3.6" stroke-linecap="round"/>
+    <path d="M35.45 43.72L29.93 37.43L36.25 36.16Z" fill="#A3E635"/>
+    <path d="M27.47 34.50A11 11 0 0 1 28.33 22.23" fill="none" stroke="#A3E635" stroke-width="3.6" stroke-linecap="round"/>
+    <path d="M25.03 20.30L33.24 18.66L31.18 24.77Z" fill="#A3E635"/>
+  </g>
+  <path d="M33 33C32 26 36 23.5 42 24.5C42.5 31 38.5 34 33 33Z" fill="#FFFFFF"/>
+</svg>

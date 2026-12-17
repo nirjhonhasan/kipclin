@@ -68,6 +68,7 @@ KipClin/             backend (Express API)
   src/app.ts         Express setup: middleware, routes, errors
   src/server.ts      entry point that starts the server
   src/routes/        API routes, mounted at /api/v1
+  src/modules/       one folder per feature: model, service, controller, route
   docs/
   package.json       scripts and dependencies
   tsconfig.json      TypeScript settings

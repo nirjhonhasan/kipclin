@@ -32,7 +32,7 @@ TypeScript, Express 5, MongoDB with Mongoose, Better Auth, Next.js (App Router),
 
 ## Current state
 
-- Backend: `src/app.ts` sets up Express (JSON, `GET /`, 404 and error handling); `src/routes/index.ts` holds the `/api/v1` routes (`GET /health`); `src/server.ts` starts it.
+- Backend: `src/app.ts` sets up Express (JSON, `GET /`, 404 and error handling); `src/routes/index.ts` holds the `/api/v1` routes (`GET /health`, `GET /categories`); features live in `src/modules/<name>/` as model, service, controller and route files (`category` uses sample data); `src/server.ts` starts it.
 - `package.json` and `tsconfig.json` are in the project root.
 - Not started: database, authentication, frontend (a separate project folder).
 
@@ -51,6 +51,7 @@ Run from the project root.
 
 ## Code conventions
 
+- Module pattern: `<name>.model.ts`, `<name>.service.ts`, `<name>.controller.ts`, `<name>.route.ts`. Keep the code short and simple.
 - ES modules. Relative imports include the `.ts` ending.
 - Node runs the TypeScript directly in development, so avoid `enum`, `namespace` and constructor parameter properties.
 - Use `import type` for type-only imports.

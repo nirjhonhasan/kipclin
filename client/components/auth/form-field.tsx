@@ -9,11 +9,14 @@ type Props = {
   error?: string
   autoComplete?: string
   placeholder?: string
+  defaultValue?: string
+  disabled?: boolean
+  hint?: string // small grey help text under the box
 }
 
 // One form row: a label, an input box, and the error message under it.
 // The input has a "name", so the form can read it with FormData.
-export function FormField({ name, label, type = "text", error, autoComplete, placeholder }: Props) {
+export function FormField({ name, label, type = "text", error, autoComplete, placeholder, defaultValue, disabled, hint }: Props) {
   return (
     <StaggerItem className="flex flex-col gap-2">
       <Label htmlFor={name} className="text-base">
@@ -25,9 +28,12 @@ export function FormField({ name, label, type = "text", error, autoComplete, pla
         type={type}
         autoComplete={autoComplete}
         placeholder={placeholder}
+        defaultValue={defaultValue}
+        disabled={disabled}
         aria-invalid={error ? true : undefined}
         className="h-11"
       />
+      {hint && !error && <p className="text-sm text-muted-foreground">{hint}</p>}
       {error && <p className="text-sm text-destructive">{error}</p>}
     </StaggerItem>
   )

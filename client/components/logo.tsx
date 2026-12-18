@@ -1,8 +1,10 @@
 import Link from "next/link"
+import { cn } from "@/lib/utils"
 
 // The KipClin logo: a picture (SVG) and the name.
 // It stays still. When the mouse is over it, the pin lifts and the arrows turn.
-export function Logo() {
+// dark = for a dark background (white name)
+export function Logo({ dark = false }: { dark?: boolean }) {
   return (
     <Link href="/" aria-label="KipClin home" className="group flex items-center gap-2">
       <svg viewBox="0 0 72 72" className="size-10" aria-hidden="true">
@@ -32,8 +34,8 @@ export function Logo() {
         </g>
       </svg>
 
-      <span className="font-heading text-xl font-semibold">
-        Kip<span className="text-deep">Clin</span>
+      <span className={cn("font-heading text-xl font-semibold", dark && "text-white")}>
+        Kip<span className={dark ? "text-primary" : "text-deep"}>Clin</span>
       </span>
     </Link>
   )

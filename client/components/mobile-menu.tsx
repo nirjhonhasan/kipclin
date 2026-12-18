@@ -3,11 +3,11 @@
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { m } from "motion/react"
-import { User } from "lucide-react"
+import { LayoutDashboard, User } from "lucide-react"
 import { LogoutButton } from "@/components/logout-button"
 import { StaggerItem } from "@/components/stagger"
 import { buttonVariants } from "@/components/ui/button"
-import { profilePath } from "@/lib/nav"
+import { dashboardPath, profilePath } from "@/lib/nav"
 import { primaryButtonStyle } from "@/lib/styles"
 import { cn } from "@/lib/utils"
 
@@ -73,6 +73,14 @@ export function MobileMenu({ onClose, links, user, showRequestButton }: Props) {
           <>
             <StaggerItem>
               <p className="px-4 pb-1 font-medium">{user.name}</p>
+              <Link
+                href={dashboardPath(user.role)}
+                onClick={onClose}
+                className="flex h-11 items-center gap-2 rounded-lg px-4 font-medium transition-colors hover:bg-secondary"
+              >
+                <LayoutDashboard className="size-4" />
+                Dashboard
+              </Link>
               <Link
                 href={profilePath(user.role)}
                 onClick={onClose}

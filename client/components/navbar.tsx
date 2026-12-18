@@ -11,7 +11,7 @@ import { NavLink } from "@/components/nav-link"
 import { UserMenu } from "@/components/user-menu"
 import { buttonVariants } from "@/components/ui/button"
 import { useSession } from "@/lib/auth-client"
-import { dashboardPath, navLinks } from "@/lib/nav"
+import { navLinks } from "@/lib/nav"
 import { outlineButtonStyle, primaryButtonStyle } from "@/lib/styles"
 import { cn } from "@/lib/utils"
 
@@ -22,8 +22,8 @@ export function Navbar() {
   const [hovered, setHovered] = useState<string | null>(null) // which link has the mouse on it?
 
   const user = session?.user ?? null
-  // Logged in users also get a Dashboard link (it goes to the dashboard of their role)
-  const links = user ? [...navLinks, { label: "Dashboard", href: dashboardPath(user.role) }] : navLinks
+  // Dashboard is not here: logged in users find it inside the account dropdown
+  const links = navLinks
   // The "Request pickup" button is for visitors and customers only
   const showRequestButton = !user || user.role === "CUSTOMER"
 

@@ -42,7 +42,16 @@ export async function getCategory(id: string): Promise<Category | null> {
 // ---------- Customer dashboard ----------
 // Note: the API has no login check yet, so it answers for the sample customer (id 1).
 
-export type RequestItem = { categoryName: string; estimatedWeight: number; actualWeight?: number }
+export type RequestItem = {
+  categoryName: string
+  unitPrice?: number
+  estimatedWeight: number
+  actualWeight?: number
+  recyclableWeight?: number
+  nonRecyclableWeight?: number
+  description?: string
+  processingStatus?: string
+}
 
 export type PickupRequest = {
   id: number
@@ -60,6 +69,11 @@ export type PickupRequest = {
   status: string
   paymentStatus: string
   createdAt: string
+  instructions?: string
+  collectionDate?: string
+  collectionNotes?: string
+  rejectionReason?: string
+  history?: { status: string; time: string }[]
 }
 
 export type CustomerStats = {
@@ -96,6 +110,13 @@ export async function getCustomerRequests(): Promise<PickupRequest[]> {
   const data = await getData<{ items: PickupRequest[] }>("/customer/requests?limit=100")
   return data?.items ?? []
 }
+
+// One request of the customer. null when it does not exist or belongs to someone else.
+export const getMyRequest = (id: string) => getData<PickupRequest>(`/customer/requests/${id}`)
+
+// One page of the customer's requests. query is like "search=glass&status=PAID&sort=oldest&page=2"
+export const getMyRequests = (query: string) =>
+  getData<{ items: PickupRequest[]; total: number; page: number; limit: number }>(`/customer/requests?limit=6&${query}`)
 
 export async function getNotifications(): Promise<AppNotification[]> {
   return (await getData<AppNotification[]>("/notifications")) ?? []

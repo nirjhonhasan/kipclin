@@ -20,3 +20,7 @@ export const formatDate = (value: string) =>
 
 export const formatKg = (value: number) => `${Math.round(value * 10) / 10} kg`
 export const formatMoney = (value: number) => `BDT ${value.toLocaleString("en-US", { maximumFractionDigits: 2 })}`
+
+// "2026-12-18T10:30:00Z" -> "18 Dec 2026, 10:30" (UTC)
+export const formatDateTime = (value: string) =>
+  new Date(value).toLocaleString("en-GB", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "UTC" })

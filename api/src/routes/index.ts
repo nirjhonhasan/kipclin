@@ -10,6 +10,7 @@ import { notificationRouter } from "../modules/notification/notification.route.t
 import { statsRouter } from "../modules/stats/stats.route.ts";
 import { uploadRouter } from "../modules/upload/upload.route.ts";
 import { aiRouter } from "../modules/ai/ai.route.ts";
+import { login, allow } from "../utils/auth.ts";
 
 const router = Router();
 
@@ -20,11 +21,17 @@ router.get("/health", (_req, res) => {
 // Public and shared
 router.use("/categories", categoryRouter);
 router.use("/areas", areaRouter);
-router.use("/me", meRouter);
-router.use("/notifications", notificationRouter);
+router.use("/me", login, meRouter);
+router.use("/notifications", login, notificationRouter);
 router.use("/uploads", uploadRouter);
 router.use("/ai", aiRouter);
 router.use("/payments", gatewayRouter);
+
+// Every role has its own area. The login check and the role check run before anything else.
+router.use("/customer", login, allow("CUSTOMER"));
+// the admin dashboard also reads the recycling center names, so that one route is open to the admin too
+router.use("/operator", login, (req, res, next) => allow(...(req.path.startsWith("/recycling-centers") ? (["OPERATOR", "ADMIN"] as const) : (["OPERATOR"] as const)))(req, res, next));
+router.use("/admin", login, allow("ADMIN"));
 router.use(statsRouter);
 
 // Customer

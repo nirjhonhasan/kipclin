@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 import { CategoryCard } from "@/components/category-card"
+import { SectionLabel } from "@/components/section-label"
 import { Container } from "@/components/container"
 import { Reveal } from "@/components/reveal"
 import { Stagger, StaggerItem } from "@/components/stagger"
@@ -17,7 +18,7 @@ export function Categories({ categories }: { categories: Category[] }) {
         {/* title on the left, "view all" on the right */}
         <Reveal className="mb-10 flex flex-wrap items-end justify-between gap-4">
           <div className="max-w-xl">
-            <span className="inline-block rounded-full bg-secondary px-4 py-1.5 text-sm font-medium text-deep">Waste Categories</span>
+            <SectionLabel align="left">Waste Categories</SectionLabel>
             <h2 className="mt-4 font-heading text-3xl font-semibold sm:text-4xl">What we collect</h2>
             <p className="mt-3 text-muted-foreground">
               Choose the categories that match your waste. Each one shows the price per kg.

@@ -87,6 +87,43 @@ Use plenty of motion, but it must never slow a task down.
 - Keyboard use works everywhere, with a visible focus ring.
 - Every error says what to do next.
 
+## Navbar
+
+From the assignment (section 2.1): logo and brand name, Home, About Us, Services, Categories, Login and Register.
+
+| User | Shows |
+|---|---|
+| Logged out | Login and Register buttons, public pages, and the "Request pickup" button |
+| Logged in | no Login or Register; a Dashboard link (goes to the role's dashboard); the user's avatar and name; a dropdown with Profile and Logout |
+
+Animations (Motion, loaded lazily): the navbar drops in when the page opens; the lime pill glides to the active link; the dropdown and the mobile menu open and close with fade and scale; mobile links appear one after another; the menu icon turns. Login and Register pages: the card and its fields appear one after another. All of it stops when the system asks for reduced motion.
+
+## Home hero
+
+From the assignment (section 4.1): heading, short description, banner image, **Request Waste Pickup** and **Explore Services** buttons. Request Waste Pickup goes to Login for visitors and to the request page for customers; Explore Services goes to `/services`.
+
+The banner image is an SVG drawing (a bottle, paper and a can falling into a recycling bin), so no photo is needed. It can be replaced by a real photo later. Animation: the heading words slide up one by one and a lime line draws under "simple"; the picture grows in with a spring; items fall into the bin in a loop; leaves, the pin and sparkles float; two soft blobs drift in the background.
+
+### Home page sections
+
+1 Hero (fills the screen under the navbar), 2 Waste Categories (active categories from the API, equal cards, Learn More), 3 Why Choose Us, 4 How It Works (5 steps), 5 Recycling Awareness, 6 Service Areas (from the API), 7 FAQ. Sections 2 and 6 show a short message when the database has no data. Cards lift on hover, sections animate when scrolled into view.
+
+### Footer
+
+From the assignment: logo, short description, quick links, category links (from the API), contact details, social links (the X logo for X), Privacy Policy and Terms links, copyright. Extra: a lime "Request Waste Pickup" band on top and a Back to top button. Dark Ink background; links slide with a lime line on hover, social icons lift and turn lime, columns appear one by one on scroll. The address, phone and email are sample values. The Privacy Policy and Terms pages are not built yet.
+
+### Customer dashboard overview
+
+Dark sidebar (drawer on mobile), top bar with notification bell and account menu. The overview has a welcome banner (payment due alert), four counting number cards, a monthly activity area chart (switch between kg, spent and requests), next pickup card, status donut, waste by category bars, recycling rate meter and the 5 latest requests with progress bars. Charts use Recharts through the ShadCN chart component.
+
+### Operator dashboard overview
+
+Same frame as the customer dashboard with the operator menu (Overview, My Requests, Recycling, Profile). The overview has a work queue (to schedule, to collect, to process), four number cards, monthly collection bars, status donut, recyclable vs non-recyclable stacked bars, recycling rate meter, waste by category, kg per recycling center, and a task list that shows the next action for each request.
+
+### Admin dashboard overview
+
+Same frame with the admin menu (Overview, Requests, Categories, Operators, Service Areas, Recycling Centers, Profile). The overview has a control-room banner (to approve, awaiting payment, active operators), four number cards (revenue, requests, customers, waste), monthly revenue area chart, status donut, monthly collection bars, recycling rate meter, waste by category, waste by area, kg per recycling center, and the list of requests waiting for approval.
+
 ## 2. Layouts
 
 | Layout | Contents |
@@ -100,7 +137,7 @@ Use plenty of motion, but it must never slow a task down.
 | Area | Routes |
 |---|---|
 | Public | `/`, `/about`, `/services`, `/waste-categories`, `/privacy`, `/terms` |
-| Auth | `/login`, `/register` |
+| Auth | `/signin`, `/signup` (in the `(auth)` route group) |
 | Customer | `/dashboard`, `/dashboard/request-pickup`, `/dashboard/requests`, `/dashboard/requests/[id]`, `/dashboard/payments`, `/dashboard/assistant`, `/dashboard/profile` |
 | Payment results | `/payment/success`, `/payment/fail`, `/payment/cancel` |
 | Operator | `/operator/dashboard`, `/operator/requests`, `/operator/requests/[id]`, `/operator/recycling`, `/operator/profile` |

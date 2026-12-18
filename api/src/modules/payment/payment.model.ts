@@ -1,10 +1,11 @@
 import { createStore } from "../../utils/store.ts";
+import type { UserId } from "../user/user.model.ts";
 
 export type Payment = {
   id: number;
   requestId: number;
   requestNumber: string;
-  customerId: number;
+  customerId: UserId;
   transactionId: string;
   amount: number;
   method: string;

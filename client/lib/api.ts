@@ -11,9 +11,10 @@ export type Category = {
   image: string
   acceptedExamples: string[]
   pricePerKg: number
+  isActive?: boolean
 }
 
-export type Area = { id: number; name: string; city: string; description: string }
+export type Area = { id: number; name: string; city: string; description: string; isActive?: boolean }
 
 async function getList<T>(path: string): Promise<T[]> {
   try {
@@ -43,6 +44,7 @@ export async function getCategory(id: string): Promise<Category | null> {
 // Note: the API has no login check yet, so it answers for the sample customer (id 1).
 
 export type RequestItem = {
+  categoryId?: number
   categoryName: string
   unitPrice?: number
   estimatedWeight: number
@@ -51,6 +53,7 @@ export type RequestItem = {
   nonRecyclableWeight?: number
   description?: string
   processingStatus?: string
+  processingNotes?: string
 }
 
 export type PickupRequest = {
@@ -72,8 +75,11 @@ export type PickupRequest = {
   instructions?: string
   collectionDate?: string
   collectionNotes?: string
+  proofImage?: string
   rejectionReason?: string
   history?: { status: string; time: string }[]
+  operatorId?: string
+  operatorName?: string
 }
 
 export type CustomerStats = {
@@ -114,6 +120,25 @@ export async function getCustomerRequests(): Promise<PickupRequest[]> {
 // One request of the customer. null when it does not exist or belongs to someone else.
 export const getMyRequest = (id: string) => getData<PickupRequest>(`/customer/requests/${id}`)
 
+// ---------- Admin ----------
+// All categories, active and not active
+export const getAdminCategories = async () => (await getData<Category[]>("/admin/categories")) ?? []
+
+// All service areas, active and not active
+export const getAdminAreas = async () => (await getData<Area[]>("/admin/areas")) ?? []
+
+// All recycling centers, active and not active
+export const getAdminCenters = async () => (await getData<Center[]>("/admin/recycling-centers")) ?? []
+
+// ---------- Admin requests ----------
+export type Operator = { id: string; name: string; email: string; phone: string; image?: string; isActive: boolean; assigned: number; completed: number }
+
+export const getOperators = async () => (await getData<Operator[]>("/admin/operators")) ?? []
+export const getOperator = (id: string) => getData<Operator & { requests: PickupRequest[] }>(`/admin/operators/${id}`)
+export const getAdminRequest = (id: string) => getData<PickupRequest>(`/admin/requests/${id}`)
+export const getAdminRequests = (query: string) =>
+  getData<{ items: PickupRequest[]; total: number; page: number; limit: number }>(`/admin/requests?limit=8&${query}`)
+
 // One page of the customer's requests. query is like "search=glass&status=PAID&sort=oldest&page=2"
 export const getMyRequests = (query: string) =>
   getData<{ items: PickupRequest[]; total: number; page: number; limit: number }>(`/customer/requests?limit=6&${query}`)
@@ -142,10 +167,14 @@ export type OperatorStats = {
   processedKgByCenter: Record<string, number>
 }
 
-export type Center = { id: number; name: string }
+export type Center = { id: number; name: string; address?: string; contactNumber?: string; isActive?: boolean }
 
 export const getOperatorStats = () => getData<OperatorStats>("/operator/stats")
 export const getCenters = async () => (await getData<Center[]>("/operator/recycling-centers")) ?? []
+
+export const getOperatorRequestsPage = (query: string) =>
+  getData<{ items: PickupRequest[]; total: number; page: number; limit: number }>(`/operator/requests?${query}&limit=8`)
+export const getOperatorRequest = (id: string) => getData<PickupRequest>(`/operator/requests/${id}`)
 
 export async function getOperatorRequests(): Promise<PickupRequest[]> {
   const data = await getData<{ items: PickupRequest[] }>("/operator/requests?limit=100")

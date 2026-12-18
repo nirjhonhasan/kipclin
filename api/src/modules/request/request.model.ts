@@ -1,4 +1,5 @@
 import { createStore } from "../../utils/store.ts";
+import type { UserId } from "../user/user.model.ts";
 
 export type Status =
   | "REQUESTED" | "APPROVED" | "REJECTED" | "SCHEDULED" | "COLLECTED"
@@ -22,9 +23,9 @@ export type Item = {
 export type PickupRequest = {
   id: number;
   requestNumber: string;
-  customerId: number;
+  customerId: UserId;
   customerName: string;
-  operatorId?: number;
+  operatorId?: UserId;
   areaId: number;
   address: string;
   instructions: string;

@@ -1,13 +1,14 @@
 import { betterAuth } from "better-auth";
 import { jwt } from "better-auth/plugins";
-import { MongoClient } from "mongodb";
+import { APIError } from "better-auth/api";
+import { MongoClient, ObjectId } from "mongodb";
 import { mongodbAdapter } from "@better-auth/mongo-adapter";
 
 // The MongoDB Atlas login comes from .env.local (same as api/.env)
 const username = encodeURIComponent(process.env.DB_USERNAME as string);
 const password = encodeURIComponent(process.env.DB_PASSWORD as string);
 const client = new MongoClient(`mongodb+srv://${username}:${password}@cluster0.j3el2ic.mongodb.net/`);
-const db = client.db(process.env.DB_NAME || "kipclin");
+export const db = client.db(process.env.DB_NAME || "kipclin");
 
 export const auth = betterAuth({
 
@@ -17,6 +18,18 @@ export const auth = betterAuth({
 
     // Gives the JWT that Express will check (see lib/TokenFromServer.ts)
     plugins: [jwt()],
+
+    // A disabled account (banned: true) cannot log in. The admin disables operators.
+    databaseHooks: {
+        session: {
+            create: {
+                before: async (session) => {
+                    const user = await db.collection("user").findOne({ _id: new ObjectId(session.userId) });
+                    if (user?.banned) throw new APIError("FORBIDDEN", { message: "This account is disabled. Please contact the admin." });
+                },
+            },
+        },
+    },
 
     emailAndPassword: {
         enabled: true,

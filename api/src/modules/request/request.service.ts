@@ -4,7 +4,9 @@ import type { PickupRequest, Status, Item } from "./request.model.ts";
 import { categoryStore } from "../category/category.model.ts";
 import { areaStore } from "../area/area.model.ts";
 import { centerStore } from "../center/center.model.ts";
-import { userStore, CUSTOMER_ID, OPERATOR_ID, ADMIN_ID } from "../user/user.model.ts";
+import { userStore, ADMIN_ID } from "../user/user.model.ts";
+import type { UserId } from "../user/user.model.ts";
+import type { AuthUser } from "../../utils/auth.ts";
 import { notify } from "../notification/notification.service.ts";
 import { AppError } from "../../utils/appError.ts";
 import { paginate } from "../../utils/list.ts";
@@ -50,15 +52,15 @@ const list = (items: PickupRequest[], query: Record<string, unknown>) => {
 };
 
 // ---------- Customer ----------
-export const listForCustomer = async (query: any) => list(await requestStore.all({ customerId: CUSTOMER_ID }), query);
+export const listForCustomer = async (userId: UserId, query: any) => list(await requestStore.all({ customerId: userId }), query);
 
-export const findForCustomer = async (id: number) => {
+export const findForCustomer = async (userId: UserId, id: number) => {
   const request = await requestStore.find(id);
-  if (request.customerId !== CUSTOMER_ID) throw new AppError(404, "Request not found");
+  if (request.customerId !== userId) throw new AppError(404, "Request not found");
   return request;
 };
 
-export const create = async (body: any) => {
+export const create = async (customer: AuthUser, body: any) => {
   const area = await areaStore.find(positive(body.areaId, "areaId"));
   if (!area.isActive) throw new AppError(400, "Area is not active");
   if (!Array.isArray(body.items) || body.items.length === 0) throw new AppError(400, "items are required");
@@ -79,7 +81,6 @@ export const create = async (body: any) => {
   if (new Set(items.map((i) => i.categoryId)).size !== items.length) throw new AppError(400, "Repeated category");
 
   const now = new Date().toISOString();
-  const customer = await userStore.find(CUSTOMER_ID);
   const id = await requestStore.nextId();
 
   const request = await requestStore.create({
@@ -144,16 +145,16 @@ export const reject = async (id: number, reason: unknown) => {
 };
 
 // ---------- Operator ----------
-export const listForOperator = async (query: any) => list(await requestStore.all({ operatorId: OPERATOR_ID }), query);
+export const listForOperator = async (userId: UserId, query: any) => list(await requestStore.all({ operatorId: userId }), query);
 
-export const findForOperator = async (id: number) => {
+export const findForOperator = async (userId: UserId, id: number) => {
   const request = await requestStore.find(id);
-  if (request.operatorId !== OPERATOR_ID) throw new AppError(404, "Request not found");
+  if (request.operatorId !== userId) throw new AppError(404, "Request not found");
   return request;
 };
 
-export const schedule = async (id: number, body: any) => {
-  const request = await findForOperator(id);
+export const schedule = async (userId: UserId, id: number, body: any) => {
+  const request = await findForOperator(userId, id);
   mustBe(request, ["APPROVED"]);
   const day = date(body.date);
   request.scheduledSlot = slot(body.slot);
@@ -165,8 +166,8 @@ export const schedule = async (id: number, body: any) => {
 };
 
 // body: { items: [{ categoryId, actualWeight }], notes, proofImage }
-export const collect = async (id: number, body: any) => {
-  const request = await findForOperator(id);
+export const collect = async (userId: UserId, id: number, body: any) => {
+  const request = await findForOperator(userId, id);
   mustBe(request, ["SCHEDULED"]);
 
   // check every weight first, then save
@@ -192,8 +193,8 @@ export const collect = async (id: number, body: any) => {
   return request;
 };
 
-export const recordRecycling = async (id: number, categoryId: number, body: any) => {
-  const request = await findForOperator(id);
+export const recordRecycling = async (userId: UserId, id: number, categoryId: number, body: any) => {
+  const request = await findForOperator(userId, id);
   mustBe(request, ["PAID"]);
   const item = request.items.find((i) => i.categoryId === categoryId);
   if (!item) throw new AppError(404, "Item not found");
@@ -217,8 +218,8 @@ export const recordRecycling = async (id: number, categoryId: number, body: any)
   return requestStore.save(request);
 };
 
-export const complete = async (id: number) => {
-  const request = await findForOperator(id);
+export const complete = async (userId: UserId, id: number) => {
+  const request = await findForOperator(userId, id);
   mustBe(request, ["PAID"]);
   if (request.items.some((i) => i.processingStatus !== "PROCESSED")) throw new AppError(409, "Process every item first");
   setStatus(request, "COMPLETED");

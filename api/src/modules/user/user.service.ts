@@ -1,16 +1,10 @@
-import { userStore, CUSTOMER_ID } from "./user.model.ts";
+import { userStore } from "./user.model.ts";
 import { requestStore } from "../request/request.model.ts";
 import { AppError } from "../../utils/appError.ts";
-import { text } from "../../utils/validate.ts";
 
-export const getMe = () => userStore.find(CUSTOMER_ID);
-
-// Only name, phone and image can change. Email and role cannot.
-export const updateMe = async (body: any) => {
-  const user = await getMe();
-  const name = text(body.name ?? user.name, "name");
-  const phone = text(body.phone ?? user.phone, "phone");
-  return userStore.save(Object.assign(user, { name, phone, image: String(body.image ?? user.image) }));
+// Name, phone and photo are saved by Better Auth (the profile page), so /me only reads the token.
+export const updateMe = () => {
+  throw new AppError(501, "Change your profile on the website profile page");
 };
 
 export const getOperators = () => userStore.all({ role: "OPERATOR" });

@@ -12,7 +12,7 @@
 | Database | MongoDB Atlas | Hosted; supports transactions |
 | Payment | SSLCommerz (sandbox) | Chosen for this project |
 | AI | Google Gemini API, free tier | Chosen for this project |
-| Images | Cloudinary | Suggested by the assignment |
+| Images | imgbb (decided by the owner; the assignment suggests Cloudinary) | Profile photos are uploaded by a Next.js route using `IMGBB_API_KEY`. Cloudinary may replace it later |
 
 ## 2. System overview
 
@@ -59,7 +59,7 @@ Step 5 means a deactivated Operator loses access at once, even with an unexpired
 | `/operator/*` | Operator |
 | `/admin/*` | Admin |
 
-Visitors go to Login. A wrong role sees Access Denied. Next.js guards pages for user experience; **Express is the real security boundary**.
+Visitors go to Sign in. A wrong role sees Access Denied. Next.js guards pages for user experience; **Express is the real security boundary**.
 
 ## 7. Folder structure
 
@@ -97,7 +97,7 @@ CORS limited to the frontend URL (`CLIENT_URL`, already set up in `api/src/app.t
 
 | App | Names |
 |---|---|
-| frontend | `MONGODB_URI`, `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `NEXT_PUBLIC_API_URL`, `ADMIN_EMAIL`, `ADMIN_PASSWORD` |
+| client (`client/.env.local`) | `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `DB_USERNAME`, `DB_PASSWORD`, `DB_NAME`, `IMGBB_API_KEY`, `API_URL` (optional) |
 | backend (`api/.env`) | `PORT`, `DB_USERNAME`, `DB_PASSWORD`, `DB_NAME` (default `kipclin`), `CLIENT_URL` (default `http://localhost:3000`), `SERVER_URL`, `AUTH_JWKS_URL`, `SSLCZ_STORE_ID`, `SSLCZ_STORE_PASSWORD`, `SSLCZ_IS_LIVE`, `GEMINI_API_KEY`, `GEMINI_MODEL`, `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` |
 
 ## 11. Deployment

@@ -2,6 +2,7 @@ import Link from "next/link"
 import { notFound } from "next/navigation"
 import { ArrowLeft, CalendarClock, MapPin, StickyNote } from "lucide-react"
 import { StatusBadge } from "@/components/dashboard/status-badge"
+import { CancelRequest } from "@/components/requests/cancel-request"
 import { RecyclingSummary } from "@/components/requests/recycling-summary"
 import { RequestTimeline } from "@/components/requests/request-timeline"
 import { Reveal } from "@/components/reveal"
@@ -39,6 +40,8 @@ export default async function RequestDetailsPage({ params }: { params: Promise<{
           <strong>This request was rejected.</strong> Reason: {request.rejectionReason}
         </p>
       )}
+
+      <CancelRequest id={request.id} status={request.status} />
 
       <div className="grid gap-6 lg:grid-cols-5">
         <Reveal immediate delay={0.1} className={`${card} lg:col-span-2`}>

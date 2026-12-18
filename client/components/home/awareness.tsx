@@ -1,6 +1,7 @@
 import { Droplets, Layers, PackageOpen, Trash2 } from "lucide-react"
 import { Container } from "@/components/container"
 import { Reveal } from "@/components/reveal"
+import { SectionLabel } from "@/components/section-label"
 import { Stagger, StaggerItem } from "@/components/stagger"
 
 const tips = [
@@ -16,9 +17,7 @@ export function Awareness() {
     <section className="bg-ink py-16 text-white lg:py-24">
       <Container className="grid items-center gap-12 lg:grid-cols-2">
         <Reveal>
-          <span className="inline-block rounded-full bg-primary px-4 py-1.5 text-sm font-medium text-primary-foreground">
-            Recycling Awareness
-          </span>
+          <SectionLabel align="left" dark>Recycling Awareness</SectionLabel>
           <h2 className="mt-4 font-heading text-3xl font-semibold sm:text-4xl">Small habits make a clean city</h2>
           <p className="mt-3 max-w-lg text-white/70">
             Recycling starts at home. When waste is sorted well, more of it can become something new, and less of it ends in the

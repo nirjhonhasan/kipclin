@@ -4,7 +4,7 @@
 
 Households and businesses request waste pickups; a waste company approves, collects, charges and recycles.
 
-**Status:** planning. No application code yet.
+**Status:** the backend API is built in `api/` and saves data in MongoDB. Login, payment, uploads, AI and the frontend (`client/`, created with ShadCN) are not built yet.
 
 ## Roles
 
@@ -26,7 +26,15 @@ Next.js, Express, MongoDB, Better Auth, SSLCommerz, Google Gemini, Cloudinary, T
 
 ## Setup
 
-To be added when development starts. Environment variable names are listed in [Architecture](docs/02-architecture.md#10-environment-variables).
+Backend: create `api/.env` with `DB_USERNAME`, `DB_PASSWORD` and optionally `PORT`, `DB_NAME` and `CLIENT_URL`. Then run from the `api` folder:
+
+```
+cd api
+npm install
+npm run dev
+```
+
+All environment variable names are listed in [Architecture](docs/02-architecture.md#10-environment-variables).
 
 ## Live links
 

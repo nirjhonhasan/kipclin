@@ -32,20 +32,20 @@ TypeScript, Express 5, MongoDB (official `mongodb` driver), Better Auth, Next.js
 
 ## Current state
 
-- Backend: the APIs of [docs/05-api-design.md](docs/05-api-design.md) exist in `src/modules/<name>/`, connected in `src/routes/index.ts`. Data is saved in MongoDB Atlas (database `kipclin`, collections: users, categories, areas, recyclingCenters, requests, payments, notifications, counters). `src/utils/store.ts` wraps a collection with numeric ids; `src/db.ts` connects and creates indexes; `src/config.ts` reads `.env`.
+- Backend: all backend code is in the `api/` folder (own `package.json`). The APIs of [docs/05-api-design.md](docs/05-api-design.md) exist in `api/src/modules/<name>/`, connected in `api/src/routes/index.ts`. Data is saved in MongoDB Atlas (database `kipclin`, collections: users, categories, areas, recyclingCenters, requests, payments, notifications, counters). `api/src/utils/store.ts` wraps a collection with numeric ids; `api/src/db.ts` connects and creates indexes; `api/src/config.ts` reads `api/.env`.
 - No login or role checks yet: fixed user ids 1 (customer), 2 (operator) and 3 (admin) stand in (those users must exist in the `users` collection), and the server listens on `localhost` only. Add authentication before any deployment.
 - Placeholders that answer 501: payment (`pay` and SSLCommerz callbacks), `/uploads`, `/ai/chat`.
 - Operator create, update and delete belong to the future Next.js app.
-- `package.json` and `tsconfig.json` are in the project root.
-- Secrets are in `.env` in the project root (`DB_USERNAME`, `DB_PASSWORD`, optional `DB_NAME`); it is not committed.
+- `package.json`, `tsconfig.json` and `.env` are in `api/`. `docs/`, `AGENTS.md` and `README.md` stay in the project root. The frontend is in `client/` (Next.js, created by the owner with ShadCN, its own `package.json`). CORS allows `CLIENT_URL`.
+- Secrets are in `api/.env` (`DB_USERNAME`, `DB_PASSWORD`, optional `PORT`, `DB_NAME`, `CLIENT_URL`); it is not committed.
 - There is no sample data. Collections stay empty until data is added through the APIs.
-- Not started: authentication, payment, uploads, AI, createdAt and updatedAt fields, pagination for lists other than requests, frontend (a separate project folder).
+- Not started: authentication, payment, uploads, AI, createdAt and updatedAt fields, pagination for lists other than requests, the frontend pages (`client/` has only the ShadCN starter).
 
 Keep this section up to date after each step.
 
 ## Commands
 
-Run from the project root.
+Run from the `api/` folder (`cd api`).
 
 | Command | Purpose |
 |---|---|

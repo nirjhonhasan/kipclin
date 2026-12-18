@@ -11,6 +11,8 @@ const dbUsername = encodeURIComponent(required("DB_USERNAME"));
 const dbPassword = encodeURIComponent(required("DB_PASSWORD"));
 
 export const config = {
+  // The website address that may call this API (CORS)
+  clientUrl: process.env.CLIENT_URL || "http://localhost:3000",
   dbName: process.env.DB_NAME || "kipclin",
   mongoUri: `mongodb+srv://${dbUsername}:${dbPassword}@cluster0.j3el2ic.mongodb.net/`,
 };

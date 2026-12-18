@@ -1,5 +1,5 @@
 {
-  "name": "assignment-10",
+  "name": "kipclin-api",
   "version": "1.0.0",
   "description": "Households and businesses request waste pickups; a waste company approves, collects, charges and recycles.",
   "main": "index.js",
@@ -24,6 +24,7 @@
     "mongodb": "^7.10.1"
   },
   "devDependencies": {
+    "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",
     "@types/node": "^26.6.12",
     "typescript": "^7.0.2"

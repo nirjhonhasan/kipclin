@@ -64,18 +64,23 @@ Visitors go to Login. A wrong role sees Access Denied. Next.js guards pages for 
 ## 7. Folder structure
 
 ```
-KipClin/             backend (Express API)
-  src/app.ts         Express setup: middleware, routes, errors
-  src/server.ts      entry point that starts the server
-  src/routes/        API routes, mounted at /api/v1
-  src/modules/       one folder per feature: model, service, controller, route
-  docs/
-  package.json       scripts and dependencies
-  tsconfig.json      TypeScript settings
+KipClin/
+  docs/                  the project documents
+  AGENTS.md              rules for AI coding agents
   README.md
+  api/                   backend (Express API), has its own package.json
+    .env                 secrets, never committed
+    package.json         scripts and dependencies
+    tsconfig.json        TypeScript settings
+    src/app.ts           Express setup: middleware, routes, errors
+    src/server.ts        entry point that starts the server
+    src/config.ts        reads .env
+    src/db.ts            MongoDB connection and indexes
+    src/routes/          API routes, mounted at /api/v1
+    src/modules/         one folder per feature: model, service, controller, route
+    src/utils/           small shared helpers
+  client/                frontend (Next.js), created later with its own package.json
 ```
-
-The Next.js frontend will be a separate project folder with its own `package.json`.
 
 ## 8. API conventions
 
@@ -86,14 +91,14 @@ The Next.js frontend will be a separate project folder with its own `package.jso
 
 ## 9. Security
 
-CORS limited to the frontend URL, security headers, rate limits on AI and payment endpoints, server-side validation on every input, ownership checks on every record, secrets never committed.
+CORS limited to the frontend URL (`CLIENT_URL`, already set up in `api/src/app.ts`), security headers, rate limits on AI and payment endpoints, server-side validation on every input, ownership checks on every record, secrets never committed.
 
 ## 10. Environment variables
 
 | App | Names |
 |---|---|
 | frontend | `MONGODB_URI`, `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `NEXT_PUBLIC_API_URL`, `ADMIN_EMAIL`, `ADMIN_PASSWORD` |
-| backend | `PORT`, `MONGODB_URI`, `CLIENT_URL`, `SERVER_URL`, `AUTH_JWKS_URL`, `SSLCZ_STORE_ID`, `SSLCZ_STORE_PASSWORD`, `SSLCZ_IS_LIVE`, `GEMINI_API_KEY`, `GEMINI_MODEL`, `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` |
+| backend (`api/.env`) | `PORT`, `DB_USERNAME`, `DB_PASSWORD`, `DB_NAME` (default `kipclin`), `CLIENT_URL` (default `http://localhost:3000`), `SERVER_URL`, `AUTH_JWKS_URL`, `SSLCZ_STORE_ID`, `SSLCZ_STORE_PASSWORD`, `SSLCZ_IS_LIVE`, `GEMINI_API_KEY`, `GEMINI_MODEL`, `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` |
 
 ## 11. Deployment
 

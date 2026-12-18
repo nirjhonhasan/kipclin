@@ -1,8 +1,11 @@
 import express from "express";
+import cors from "cors";
 import type { ErrorRequestHandler } from "express";
 import router from "./routes/index.ts";
+import { config } from "./config.ts";
 
 const app = express();
+app.use(cors({ origin: config.clientUrl }));
 app.use(express.json());
 
 

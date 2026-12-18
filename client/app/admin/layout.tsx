@@ -1,6 +1,7 @@
 import { headers } from "next/headers"
 import { redirect } from "next/navigation"
 import { DashboardShell } from "@/components/dashboard/shell"
+import { getNotifications } from "@/lib/api"
 import { auth } from "@/lib/auth"
 import { adminNav } from "@/lib/nav"
 
@@ -11,9 +12,10 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   if (session.user.role === "OPERATOR") redirect("/operator/dashboard")
   if (session.user.role !== "ADMIN") redirect("/dashboard")
 
-  // Notifications of the admin are not built yet, so the bell is empty
+  const notifications = await getNotifications()
+
   return (
-    <DashboardShell nav={adminNav} roleLabel="Admin" notifications={[]}>
+    <DashboardShell nav={adminNav} roleLabel="Admin" notifications={notifications}>
       {children}
     </DashboardShell>
   )

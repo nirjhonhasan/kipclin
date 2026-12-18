@@ -1,5 +1,7 @@
 // Gets data from our Express API (api/ folder). Used inside server components.
 // If the API is off or fails, we return an empty list, so the page still opens.
+import getTokenFromServer from "@/lib/TokenFromServer"
+
 export const API_URL = process.env.API_URL ?? "http://localhost:8000/api/v1"
 
 export type Category = {
@@ -79,7 +81,8 @@ export type AppNotification = { id: number; title: string; message: string; isRe
 
 async function getData<T>(path: string): Promise<T | null> {
   try {
-    const response = await fetch(API_URL + path, { cache: "no-store" })
+    const token = await getTokenFromServer()
+    const response = await fetch(API_URL + path, { cache: "no-store", headers: { Authorization: `Bearer ${token}` } })
     const json = await response.json()
     return json.success ? json.data : null
   } catch {

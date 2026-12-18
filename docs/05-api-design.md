@@ -31,8 +31,9 @@ Register, login, Google, logout and token are provided by Better Auth under `/ap
 | POST | `/customer/requests` | items (category, weight, description, image), area, address, date, slot, instructions |
 | GET | `/customer/requests` | search, status, sort, page |
 | GET | `/customer/requests/:id` | own only |
-| PATCH | `/customer/requests/:id/cancel` | allowed statuses only |
-| POST | `/customer/requests/:id/pay` | no amount accepted |
+| PATCH | `/customer/requests/:id/cancel` | only while REQUESTED |
+| POST | `/customer/requests/:id/pay` | no amount accepted; returns the Stripe client secret for the embedded checkout, or `paid: true` if an earlier session was already paid |
+| POST | `/customer/payments/verify` | body: `sessionId`; Express reads the session from Stripe, then marks PAID once |
 | GET | `/customer/payments` | own only |
 | GET | `/customer/payments/:id` | own only |
 
@@ -47,6 +48,7 @@ Register, login, Google, logout and token are provided by Better Auth under `/ap
 | PATCH | `/operator/requests/:id/collect` | actual weight per item, proof, notes |
 | PATCH | `/operator/requests/:id/items/:itemId/recycling` | weights, center, notes |
 | PATCH | `/operator/requests/:id/complete` | all items processed |
+| PATCH | `/operator/requests/:id/cancel` | only while APPROVED or SCHEDULED |
 | GET | `/operator/recycling-centers` | active only |
 
 ### Admin
@@ -73,12 +75,11 @@ Register, login, Google, logout and token are provided by Better Auth under `/ap
 
 | Method | Path | Role | Notes |
 |---|---|---|---|
-| POST | `/payments/success`, `/payments/fail`, `/payments/cancel`, `/payments/ipn` | P | called by SSLCommerz; verified on the server |
 | GET | `/notifications` | Any | own only |
 | PATCH | `/notifications/:id/read` | Any | own only |
 | PATCH | `/notifications/read-all` | Any | own only |
 | POST | `/uploads` | Any | JPEG, PNG or WebP, up to 2 MB |
-| POST | `/ai/chat` | C | message and recent history; rate limited |
+| POST | `/ai/chat` | C | `message` (max 1000 characters) and `interactionId` of the last answer (empty for a new chat); answers `{reply, interactionId}`; 10 messages per minute for each user (429); Gemini errors answer 503 |
 
 ## 3. Error codes
 
@@ -91,4 +92,4 @@ Register, login, Google, logout and token are provided by Better Auth under `/ap
 | 409 | conflict, such as a disallowed status change or duplicate payment |
 | 429 | too many requests |
 | 500 | unexpected error |
-| 502 | SSLCommerz, Gemini or Cloudinary failed |
+| 502 | Stripe, Gemini or Cloudinary failed |

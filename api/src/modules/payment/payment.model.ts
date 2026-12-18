@@ -10,6 +10,7 @@ export type Payment = {
   amount: number;
   method: string;
   status: "PENDING" | "PAID" | "FAILED" | "CANCELLED" | "DUPLICATE";
+  paymentIntentId?: string;
   paidAt?: string;
 };
 

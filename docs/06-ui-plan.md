@@ -108,9 +108,21 @@ The banner image is an SVG drawing (a bottle, paper and a can falling into a rec
 
 1 Hero (fills the screen under the navbar), 2 Waste Categories (active categories from the API, equal cards, Learn More), 3 Why Choose Us, 4 How It Works (5 steps), 5 Recycling Awareness, 6 Service Areas (from the API), 7 FAQ. Sections 2 and 6 show a short message when the database has no data. Cards lift on hover, sections animate when scrolled into view.
 
+### Services and About pages
+
+Both start with a lime banner (`PageBanner`) and use cards that lift on hover and appear one by one when scrolled into view. **Services** (`/services`): four fixed services (home pickup, weighing and fair price, sorting and recycling, online tracking and payment), then one card for each active category from the API (same card as the categories page), then the five "How It Works" steps. **About Us** (`/about`): mission text with two counting numbers that come from the database (active categories and service areas), three values, and three roles (Customers, Operators, Admins). The "Request Waste Pickup" band of the footer closes both pages.
+
+### Privacy Policy and Terms pages
+
+`/privacy-policy` and `/terms` (the footer links use these addresses) share one layout, `LegalPage`: the lime banner, the date of the last update, and numbered cards that appear one by one and lift on hover. Privacy Policy: what we collect, how we use it, who can see it, payments (SSLCommerz, no card data stored), other services, safety, your choices, contact. Terms: using KipClin, accepted waste, how a request works, prices and fees, payment, cancelling, recycling results, our responsibility, changes. The text is a simple draft of our own; the contact email is the sample value from the footer.
+
+### Section labels
+
+The name above a section title (for example "Our Mission") is the `SectionLabel` component: small spaced capital letters in deep green with a lime line and a yellow dot on each side. The lines grow out from the text when the section comes into view. It has a left-aligned form (line on the left only) and a dark form for the dark sections. It replaces the old lime pill, and it is used by the page banner, the home sections and the About page.
+
 ### Footer
 
-From the assignment: logo, short description, quick links, category links (from the API), contact details, social links (the X logo for X), Privacy Policy and Terms links, copyright. Extra: a lime "Request Waste Pickup" band on top and a Back to top button. Dark Ink background; links slide with a lime line on hover, social icons lift and turn lime, columns appear one by one on scroll. The address, phone and email are sample values. The Privacy Policy and Terms pages are not built yet.
+From the assignment: logo, short description, quick links, category links (from the API), contact details, social links (the X logo for X), Privacy Policy and Terms links, copyright. Extra: a lime "Request Waste Pickup" band on top and a Back to top button. Dark Ink background; links slide with a lime line on hover, social icons lift and turn lime, columns appear one by one on scroll. The address, phone and email are sample values.
 
 ### Customer dashboard overview
 
@@ -136,7 +148,7 @@ Same frame with the admin menu (Overview, Requests, Categories, Operators, Servi
 
 | Area | Routes |
 |---|---|
-| Public | `/`, `/about`, `/services`, `/waste-categories`, `/privacy`, `/terms` |
+| Public | `/`, `/about`, `/services`, `/waste-categories`, `/privacy-policy`, `/terms` |
 | Auth | `/signin`, `/signup` (in the `(auth)` route group) |
 | Customer | `/dashboard`, `/dashboard/request-pickup`, `/dashboard/requests`, `/dashboard/requests/[id]`, `/dashboard/payments`, `/dashboard/assistant`, `/dashboard/profile` |
 | Payment results | `/payment/success`, `/payment/fail`, `/payment/cancel` |
@@ -175,4 +187,28 @@ No horizontal page scrolling.
 
 ## 7. States
 
-Every data screen has loading, empty, error and success states. Every form shows field errors and disables its button while submitting.
+Every data screen has loading, empty, error and success states.
+
+### AI Assistant
+`/dashboard/assistant`: one chat card with example questions, message bubbles, a "Thinking..." state and an error message. The server action `askAssistant` calls `POST /ai/chat`.
+
+### Make operator from a customer
+`/admin/operators` has a second button, "Make operator from a customer": the admin searches the registered customers and confirms. The route `POST /api/admin/operators/promote` (admin only) changes the role on the server and ends the person's sessions, so they log in again as an operator.
+
+### Checkout page
+`/dashboard/payments/checkout/[id]`: our own payment page. Left: request summary (items, final fee, secure note). Right: Stripe's embedded card form. After paying, Stripe sends the customer to `/dashboard/payments/result`.
+
+### Customer payments page
+`/dashboard/payments`: three cards (amount due, total paid, all payments), a yellow box for requests that wait for payment, and the payment history with a status label. Pay button comes with SSLCommerz.
+
+### Profile page (customer, operator, admin)
+Same page for all roles (`components/profile/profile-view.tsx`). Banner: a dot grid where the dots turn lime around the mouse (like a torch), a soft glow follows the pointer, the title says "Hello, <first name>", and three glass chips (role, member since, days) float and move at different depths with the mouse (`Depth`). The left card stays still. The form cards get a soft lime spotlight that follows the mouse (`components/profile/mouse-effects.tsx`, mouse only). `components/avatar.tsx` shows a default avatar (person on a lime circle) when there is no photo or the photo link is broken.
+
+### Category card
+`components/category-card.tsx` (home, Categories page, other categories): smaller card, 4 per row on large screens (home shows 8). On hover it lifts, the picture zooms, a shine sweeps across, the round recycle badge turns and the Learn More button fills with lime. No mouse tracking or tilt.
+
+### Loading and error screens (GEN-04)
+- `components/loading-screen.tsx`: turning recycle ring, bouncing dots and shimmering boxes. Used by `loading.tsx` in `(public)`, `/dashboard`, `/admin` and `/operator` (the menu stays on screen).
+- `components/status-screen.tsx`: one animated screen (floating icon, big code dropping in letter by letter, drifting blobs) for all messages. `compact` is used inside dashboards.
+- 404: `app/not-found.tsx` and `not-found.tsx` in each dashboard. 500: `error.tsx` (uses `components/error-screen.tsx`, Try again button, only a short error code is shown) in the root and each dashboard, plus `app/global-error.tsx`.
+- 401 `/unauthorized`: visitors who are not logged in. 403 `/access-denied`: logged in users who open another role's area. The `/dashboard`, `/admin` and `/operator` layouts redirect to them. Every form shows field errors and disables its button while submitting.

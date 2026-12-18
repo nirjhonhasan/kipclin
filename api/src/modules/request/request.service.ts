@@ -4,7 +4,8 @@ import type { PickupRequest, Status, Item } from "./request.model.ts";
 import { categoryStore } from "../category/category.model.ts";
 import { areaStore } from "../area/area.model.ts";
 import { centerStore } from "../center/center.model.ts";
-import { userStore, ADMIN_ID } from "../user/user.model.ts";
+import { ADMIN_ID } from "../user/user.model.ts";
+import { findOperator } from "../user/user.service.ts";
 import type { UserId } from "../user/user.model.ts";
 import type { AuthUser } from "../../utils/auth.ts";
 import { notify } from "../notification/notification.service.ts";
@@ -14,6 +15,9 @@ import { positive, text } from "../../utils/validate.ts";
 
 const SLOTS = ["09:00-12:00", "12:00-15:00", "15:00-18:00"];
 const BEFORE_COLLECTION: Status[] = ["REQUESTED", "APPROVED", "SCHEDULED"];
+
+export const MIN_WEIGHT = 5; // kg in total for one request (decision D12)
+export const MIN_FEE = 70; // Stripe needs at least 50 US cents, about BDT 63
 
 const money = (n: number) => Math.round(n * 100) / 100;
 
@@ -79,6 +83,8 @@ export const create = async (customer: AuthUser, body: any) => {
     };
   }));
   if (new Set(items.map((i) => i.categoryId)).size !== items.length) throw new AppError(400, "Repeated category");
+  const weight = items.reduce((sum, i) => sum + i.estimatedWeight, 0);
+  if (weight < MIN_WEIGHT) throw new AppError(400, `A request needs at least ${MIN_WEIGHT} kg in total. You entered ${weight} kg`);
 
   const now = new Date().toISOString();
   const id = await requestStore.nextId();
@@ -103,11 +109,20 @@ export const create = async (customer: AuthUser, body: any) => {
   return request;
 };
 
-export const cancel = async (request: PickupRequest) => {
+// Who cancels: the customer only before approval (REQUESTED). After approval only the
+// assigned operator or the admin can cancel, until the waste is collected.
+export const cancel = async (request: PickupRequest, by: "customer" | "operator" | "admin") => {
+  if (by === "customer" && request.status !== "REQUESTED") {
+    throw new AppError(409, "This request is already approved, so only the operator or the admin can cancel it");
+  }
   mustBe(request, BEFORE_COLLECTION);
   setStatus(request, "CANCELLED");
   await requestStore.save(request);
-  await notify(request.customerId, "Request cancelled", request.requestNumber);
+
+  // tell the other people
+  if (by !== "customer") await notify(request.customerId, "Request cancelled", request.requestNumber);
+  if (by !== "admin") await notify(ADMIN_ID, "Request cancelled", request.requestNumber);
+  if (by === "admin" && request.operatorId) await notify(request.operatorId, "Request cancelled", request.requestNumber);
   return request;
 };
 
@@ -115,22 +130,24 @@ export const cancel = async (request: PickupRequest) => {
 export const listForAdmin = async (query: any) => list(await requestStore.all(), query);
 export const findForAdmin = (id: number) => requestStore.find(id);
 
-const activeOperator = async (id: number) => {
-  const user = await userStore.find(id);
-  if (user.role !== "OPERATOR" || !user.isActive) throw new AppError(400, "Choose an active operator");
-  return user;
+const activeOperator = async (id: unknown) => {
+  const operator = await findOperator(String(id)).catch(() => null);
+  if (!operator?.isActive) throw new AppError(400, "Choose an active operator");
+  return operator;
 };
 
-export const assign = async (id: number, operatorId: number, allowed: Status[]) => {
+export const assign = async (id: number, operatorId: unknown, allowed: Status[]) => {
   const request = await requestStore.find(id);
   mustBe(request, allowed);
-  request.operatorId = (await activeOperator(operatorId)).id;
+  const operator = await activeOperator(operatorId);
+  request.operatorId = operator.id;
+  request.operatorName = operator.name;
   delete request.scheduledDate;
   delete request.scheduledSlot;
   setStatus(request, "APPROVED");
   await requestStore.save(request);
   await notify(request.customerId, "Request approved", request.requestNumber);
-  await notify(operatorId, "New assignment", request.requestNumber);
+  await notify(operator.id, "New assignment", request.requestNumber);
   return request;
 };
 
@@ -182,7 +199,7 @@ export const collect = async (userId: UserId, id: number, body: any) => {
   if (total === 0) throw new AppError(400, "Total weight cannot be 0");
 
   request.items.forEach((item, i) => (item.actualWeight = weights[i]));
-  request.finalFee = Math.max(total, 10); // SSLCommerz minimum
+  request.finalFee = Math.max(total, MIN_FEE); // card payment minimum (decision D8)
   request.collectionDate = new Date().toISOString();
   request.collectionNotes = String(body.notes ?? "");
   request.proofImage = String(body.proofImage ?? "");

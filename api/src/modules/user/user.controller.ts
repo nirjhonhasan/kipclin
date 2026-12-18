@@ -15,5 +15,5 @@ export const getOperators = async (_req: Request, res: Response) => {
 };
 
 export const getOperator = async (req: Request, res: Response) => {
-  res.json({ success: true, data: await service.getOperator(Number(req.params.id)) });
+  res.json({ success: true, data: await service.getOperator(String(req.params.id)) });
 };

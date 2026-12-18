@@ -10,7 +10,7 @@
 | Auth | Better Auth, MongoDB adapter, JWT plugin, admin plugin | Required; supports roles and Google |
 | Backend | Node.js, Express, TypeScript, Mongoose | Required |
 | Database | MongoDB Atlas | Hosted; supports transactions |
-| Payment | SSLCommerz (sandbox) | Chosen for this project |
+| Payment | Stripe Checkout (test mode) | Replaced SSLCommerz on 2026-12-18 because its site was down |
 | AI | Google Gemini API, free tier | Chosen for this project |
 | Images | imgbb (decided by the owner; the assignment suggests Cloudinary) | Profile photos are uploaded by a Next.js route using `IMGBB_API_KEY`. Cloudinary may replace it later |
 
@@ -22,7 +22,7 @@ flowchart LR
   U -->|Bearer JWT| E[Express API]
   N --> DB[(MongoDB)]
   E --> DB
-  E --> S[SSLCommerz]
+  E --> S[Stripe]
   E --> G[Gemini API]
   E --> C[Cloudinary]
   N -.public keys.-> E
@@ -102,4 +102,4 @@ CORS limited to the frontend URL (`CLIENT_URL`, already set up in `api/src/app.t
 
 ## 11. Deployment
 
-Suggested: Vercel for the frontend, Render or Vercel for the backend, MongoDB Atlas for data. The server needs a public URL so SSLCommerz can reach it.
+Suggested: Vercel for the frontend, Render or Vercel for the backend, MongoDB Atlas for data. Payment is verified when the customer returns from Stripe, so no public URL is needed for it. (A Stripe webhook would need one; it is not built.)

@@ -14,12 +14,21 @@ export const getActiveCategory = async (id: number) => {
   return category;
 };
 
+// A category price below this would make a 5 kg request too small for card payment (decision D13)
+export const MIN_PRICE = 15;
+
+const price = (value: unknown) => {
+  const n = positive(value, "pricePerKg");
+  if (n < MIN_PRICE) throw new AppError(400, `pricePerKg must be at least ${MIN_PRICE}`);
+  return n;
+};
+
 const clean = (body: any) => ({
   name: text(body.name, "name"),
   description: text(body.description, "description"),
   image: text(body.image, "image"),
   acceptedExamples: Array.isArray(body.acceptedExamples) ? body.acceptedExamples.map(String) : [],
-  pricePerKg: positive(body.pricePerKg, "pricePerKg"),
+  pricePerKg: price(body.pricePerKg),
   isActive: body.isActive !== false,
 });
 

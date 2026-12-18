@@ -22,3 +22,4 @@ operatorRequestRouter.patch("/:id/schedule", c.schedule);
 operatorRequestRouter.patch("/:id/collect", c.collect);
 operatorRequestRouter.patch("/:id/items/:itemId/recycling", c.recycling);
 operatorRequestRouter.patch("/:id/complete", c.complete);
+operatorRequestRouter.patch("/:id/cancel", c.operatorCancel);

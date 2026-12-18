@@ -4,13 +4,13 @@ import { areaRouter, adminAreaRouter } from "../modules/area/area.route.ts";
 import { operatorCenterRouter, adminCenterRouter } from "../modules/center/center.route.ts";
 import { meRouter, adminOperatorRouter } from "../modules/user/user.route.ts";
 import { customerRequestRouter, adminRequestRouter, operatorRequestRouter } from "../modules/request/request.route.ts";
-import { customerPaymentRouter, gatewayRouter } from "../modules/payment/payment.route.ts";
-import { notReady } from "../modules/payment/payment.controller.ts";
+import { customerPaymentRouter } from "../modules/payment/payment.route.ts";
+import { pay } from "../modules/payment/payment.controller.ts";
 import { notificationRouter } from "../modules/notification/notification.route.ts";
 import { statsRouter } from "../modules/stats/stats.route.ts";
 import { uploadRouter } from "../modules/upload/upload.route.ts";
-import { aiRouter } from "../modules/ai/ai.route.ts";
 import { login, allow } from "../utils/auth.ts";
+import { chatRouter } from "../modules/chat/chat.routes.ts";
 
 const router = Router();
 
@@ -24,8 +24,7 @@ router.use("/areas", areaRouter);
 router.use("/me", login, meRouter);
 router.use("/notifications", login, notificationRouter);
 router.use("/uploads", uploadRouter);
-router.use("/ai", aiRouter);
-router.use("/payments", gatewayRouter);
+router.use("/ai", login, allow("CUSTOMER"), chatRouter);
 
 // Every role has its own area. The login check and the role check run before anything else.
 router.use("/customer", login, allow("CUSTOMER"));
@@ -36,7 +35,7 @@ router.use(statsRouter);
 
 // Customer
 router.use("/customer/requests", customerRequestRouter);
-router.post("/customer/requests/:id/pay", notReady);
+router.post("/customer/requests/:id/pay", pay);
 router.use("/customer/payments", customerPaymentRouter);
 
 // Operator

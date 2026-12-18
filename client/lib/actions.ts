@@ -89,3 +89,17 @@ export async function adminCall(path: string, method: "POST" | "PATCH" | "DELETE
   revalidatePath("/admin", "layout")
   return { success: true as const, message: (json.message as string | undefined) ?? "" }
 }
+
+// Customer: sends a message to the Gemini assistant through Express. interactionId continues the same chat.
+export async function askAssistant(message: string, interactionId: string) {
+  const token = await getTokenFromServer()
+  const response = await fetch(`${API_URL}/ai/chat`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+    body: JSON.stringify({ message, interactionId }),
+  }).catch(() => null)
+  if (!response) return { success: false as const, message: "We could not reach the server. Please try again." }
+  const json = await response.json().catch(() => null)
+  if (!json?.success) return { success: false as const, message: (json?.message as string) ?? "The assistant could not answer. Please try again." }
+  return { success: true as const, reply: json.data.reply as string, interactionId: json.data.interactionId as string }
+}

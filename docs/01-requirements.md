@@ -40,10 +40,10 @@ Households and businesses request waste collection online. A waste management co
 ### Customer (CUS)
 
 - [ ] CUS-01 Overview cards, recent requests, status overview (own records only)
-- [ ] CUS-02 Multi-step pickup request: categories, estimated weight, pickup details, review, submit
+- [ ] CUS-02 Multi-step pickup request: categories, estimated weight (at least 5 kg in total, D12), pickup details, review, submit
 - [ ] CUS-03 Request list with search, status filter, date sort
 - [ ] CUS-04 Request details with status timeline and recycling summary
-- [ ] CUS-05 Cancel while REQUESTED, APPROVED or SCHEDULED
+- [ ] CUS-05 Cancel only while REQUESTED (before the Admin approves). After approval the Customer cannot cancel
 - [ ] CUS-06 Pay the final fee, retry after failure or cancel
 - [ ] CUS-07 Payment history with details
 - [ ] CUS-08 View and update profile (email cannot change)
@@ -56,12 +56,13 @@ Households and businesses request waste collection online. A waste management co
 - [ ] OPR-04 Record actual weights, proof image and notes
 - [ ] OPR-05 Record recyclable and non-recyclable weight per category
 - [ ] OPR-06 Mark a request COMPLETED when every category is processed
+- [ ] OPR-07 Cancel an assigned request while APPROVED or SCHEDULED (before collection)
 
 ### Admin (ADM)
 
 - [ ] ADM-01 Overview cards and charts
 - [ ] ADM-02 Category management
-- [ ] ADM-03 Operator management
+- [ ] ADM-03 Operator management (add a new operator, or make an existing customer an operator)
 - [ ] ADM-04 Service area management
 - [ ] ADM-05 Recycling center management
 - [ ] ADM-06 Request list with search and filters
@@ -69,15 +70,15 @@ Households and businesses request waste collection online. A waste management co
 
 ### Payment, AI and shared (PAY, AI, GEN)
 
-- [ ] PAY-01 SSLCommerz sessions created by Express
+- [ ] PAY-01 Stripe Checkout sessions created by Express (SSLCommerz was replaced, see D11)
 - [ ] PAY-02 Server-side verification before anything becomes PAID
 - [ ] PAY-03 No duplicate successful payment or transaction processing
-- [ ] AI-01 Gemini recycling assistant through an Express endpoint
-- [ ] AI-02 Chat screen with loading and error states
+- [x] AI-01 Gemini recycling assistant through an Express endpoint
+- [x] AI-02 Chat screen with loading and error states
 - [ ] GEN-01 In-app notifications
 - [ ] GEN-02 Image upload with type and size checks
 - [ ] GEN-03 Validation on both frontend and backend
-- [ ] GEN-04 Loading states, and 404, 500, unauthorized and access denied pages
+- [x] GEN-04 Loading states, and 404, 500, unauthorized and access denied pages
 - [ ] GEN-05 Works on mobile, tablet and desktop
 
 ### Challenges (CHL)
@@ -127,5 +128,9 @@ These are our own choices, approved on 2026-12-17. To change one, update it here
 | D5 | Time slots not defined | 09:00–12:00, 12:00–15:00, 15:00–18:00 |
 | D6 | Currency not stated | BDT, rounded to 2 decimals |
 | D7 | Reassignment after scheduling | Status returns to APPROVED and the schedule is cleared |
-| D8 | Final fee below the gateway minimum | SSLCommerz needs at least BDT 10. A total of 0 cannot be submitted; a total from 0.01 to 9.99 is charged as 10 |
+| D8 | Final fee below the gateway minimum | Stripe needs at least 50 US cents, about BDT 63. A total of 0 cannot be submitted; a total below BDT 70 is charged as BDT 70 (changed on 2026-12-18, it was BDT 10 for SSLCommerz) |
 | D9 | Language and UI library | TypeScript and ShadCN UI |
+| D10 | PDF does not say who may cancel after approval | Customer can cancel only while REQUESTED. After approval only the assigned Operator or the Admin can cancel, until the waste is collected (decided 2026-12-18) |
+| D11 | SSLCommerz site is down | Payment uses Stripe Checkout (test mode), embedded in our own checkout page, instead. Same rules: Express creates the session from the saved fee, and a payment becomes PAID only after Express asks Stripe for the session and sees it paid (decided 2026-12-18) |
+| D12 | Small requests cannot be paid by card | A request needs at least 5 kg in total (estimated weight of all its categories). The check is on the backend and in the form (decided 2026-12-18) |
+| D13 | Price per kg must keep a request payable | A category price must be at least BDT 15 per kg, so 5 kg is at least BDT 75, above the BDT 70 card minimum of D8. Backend and admin form both check it (decided 2026-12-18) |

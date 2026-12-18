@@ -12,7 +12,7 @@ Customer, Operator, Admin.
 
 ## Stack
 
-Next.js, Express, MongoDB, Better Auth, SSLCommerz, Google Gemini, Cloudinary, TypeScript.
+Next.js, Express, MongoDB, Better Auth, Stripe, Google Gemini, Cloudinary, TypeScript.
 
 ## Documents
 

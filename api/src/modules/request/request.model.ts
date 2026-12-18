@@ -26,6 +26,7 @@ export type PickupRequest = {
   customerId: UserId;
   customerName: string;
   operatorId?: UserId;
+  operatorName?: string;
   areaId: number;
   address: string;
   instructions: string;

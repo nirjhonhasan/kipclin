@@ -77,13 +77,13 @@ Snapshots keep old requests correct after a category, price or area changes.
 | Field | Notes |
 |---|---|
 | request, customer | IDs |
-| transactionId | our ID, unique |
-| validationId, bankTransactionId | from SSLCommerz |
+| transactionId | the Stripe Checkout Session id (unique) |
+| paymentIntentId | from Stripe, after payment |
 | amount, currency | from the saved final fee |
-| method | card or wallet type reported by the gateway |
+| method | "Stripe" |
 | status | PENDING, PAID, FAILED, CANCELLED, DUPLICATE |
 | paidAt | set only after verification |
-| gatewayResponse | verification result, without sensitive card data |
+| gatewayResponse | not stored (no card data is kept) |
 
 ## 8. notifications
 

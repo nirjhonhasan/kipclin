@@ -4,7 +4,7 @@ Build in this order. Finish and test each phase before starting the next. IDs re
 
 | Phase | Work | Done when |
 |---|---|---|
-| 0. Setup | Git, GitHub repository, backend and frontend projects, database, accounts for Google, Cloudinary, SSLCommerz sandbox and Gemini | both apps run locally; no secrets in Git |
+| 0. Setup | Git, GitHub repository, backend and frontend projects, database, accounts for Google, Cloudinary, Stripe test account and Gemini | both apps run locally; no secrets in Git |
 | 1. Authentication | AUTH-01 to 06, Admin setup script, role guards | each role reaches only its own area |
 | 2. Admin data | ADM-02 to 05, image upload | Admin can manage categories, operators, areas, centers |
 | 3. Public site | PUB-01 to 08 | pages show live category data on all screen sizes |

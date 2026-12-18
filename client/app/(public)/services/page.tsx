@@ -30,7 +30,7 @@ export default async function ServicesPage() {
       <section className="py-16 lg:py-24">
         <Container>
           <SectionHeading label="What We Do" title="Four services, one platform" text="Everything you need to get rid of your waste in a clean and fair way." />
-          <Stagger onScroll className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <Stagger onScroll className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {services.map((service) => (
               <StaggerItem key={service.title} className="h-full">
                 <Card className="group h-full transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lg">
@@ -55,7 +55,7 @@ export default async function ServicesPage() {
           {categories.length === 0 ? (
             <p className="rounded-xl border border-dashed border-deep/30 p-10 text-center text-muted-foreground">No categories yet. Please check again soon.</p>
           ) : (
-            <Stagger onScroll className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <Stagger onScroll className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {categories.map((category) => (
                 <StaggerItem key={category.id} className="h-full">
                   <CategoryCard category={category} />

@@ -47,7 +47,7 @@ export function CenterManager({ centers }: { centers: Center[] }) {
           <p className="mt-1 text-muted-foreground">Add the first center. Operators can choose only active centers.</p>
         </div>
       ) : (
-        <ul className="mt-6 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+        <ul className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
           {centers.map((center, index) => (
             <CenterCard key={center.id} center={center} index={index} onEdit={() => { setNotice(""); setEditing(center); window.scrollTo({ top: 0, behavior: "smooth" }) }} onNotice={setNotice} />
           ))}

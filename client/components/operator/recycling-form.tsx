@@ -3,6 +3,7 @@
 import { useState } from "react"
 import { CheckCircle2, Recycle } from "lucide-react"
 import { FormError } from "@/components/auth/form-error"
+import { SelectBox } from "@/components/ui/select-box"
 import { Button } from "@/components/ui/button"
 import { operatorCall } from "@/lib/actions"
 import type { Center, RequestItem } from "@/lib/api"
@@ -46,15 +47,12 @@ export function RecyclingForm({ requestId, item, centers }: { requestId: number;
     <li className="rounded-xl border p-4">
       <form onSubmit={handleSubmit} noValidate className="space-y-3">
         <p className="flex items-center gap-2 font-medium"><Recycle className="size-4 text-deep" /> {item.categoryName} <span className="font-normal text-muted-foreground">· {item.actualWeight} kg collected</span></p>
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <label className="space-y-1 text-sm">Recyclable (kg)<input name="recyclableWeight" type="number" step="any" min="0" inputMode="decimal" className={box} /></label>
           <label className="space-y-1 text-sm">Not recyclable (kg)<input name="nonRecyclableWeight" type="number" step="any" min="0" inputMode="decimal" className={box} /></label>
         </div>
         <label className="block space-y-1 text-sm">Recycling center
-          <select name="centerId" defaultValue="" className={box}>
-            <option value="" disabled>Choose a center</option>
-            {centers.map((center) => <option key={center.id} value={center.id}>{center.name}</option>)}
-          </select>
+          <SelectBox name="centerId" placeholder="Choose a center" options={centers.map((center) => ({ value: String(center.id), label: center.name }))} />
         </label>
         <label className="block space-y-1 text-sm">Notes (optional)<input name="notes" className={box} /></label>
         <FormError message={error} />

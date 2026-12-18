@@ -37,7 +37,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ id: s
     <main>
       {/* top banner */}
       <section className="bg-secondary/60">
-        <Container className="grid items-center gap-12 py-12 lg:grid-cols-2 lg:py-16">
+        <Container className="grid grid-cols-1 items-center gap-12 py-12 lg:grid-cols-2 lg:py-16">
           <Stagger>
             <StaggerItem>
               <nav aria-label="Breadcrumb" className="flex items-center gap-1 text-sm text-muted-foreground">
@@ -76,11 +76,11 @@ export default async function CategoryPage({ params }: { params: Promise<{ id: s
 
       {/* what we accept + how the fee works */}
       <section className="py-14 lg:py-20">
-        <Container className="grid gap-6 lg:grid-cols-5">
+        <Container className="grid grid-cols-1 gap-6 lg:grid-cols-5">
           <Reveal className="rounded-2xl bg-card p-6 ring-1 ring-foreground/10 lg:col-span-3 lg:p-8">
             <h2 className="font-heading text-2xl font-semibold">What we accept</h2>
             <p className="mt-1 text-muted-foreground">Some examples of {category.name.toLowerCase()} we collect.</p>
-            <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+            <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
               {category.acceptedExamples.map((example) => (
                 <li key={example} className="flex items-center gap-3 rounded-xl bg-secondary/60 px-4 py-3 font-medium">
                   <span className="grid size-7 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground">
@@ -114,7 +114,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ id: s
             <h2 className="font-heading text-2xl font-semibold sm:text-3xl">Before the pickup</h2>
             <p className="mt-2 text-muted-foreground">Three small steps that help us recycle more.</p>
           </Reveal>
-          <Stagger onScroll className="grid gap-6 md:grid-cols-3">
+          <Stagger onScroll className="grid grid-cols-1 gap-6 md:grid-cols-3">
             {tips.map((tip) => (
               <StaggerItem key={tip.title} className="h-full">
                 <div className="group flex h-full items-start gap-4 rounded-2xl bg-card p-6 ring-1 ring-foreground/10 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lg">
@@ -142,7 +142,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ id: s
                 See all <ArrowRight className="size-4" />
               </Link>
             </Reveal>
-            <Stagger onScroll className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <Stagger onScroll className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {others.map((item) => (
                 <StaggerItem key={item.id} className="h-full">
                   <CategoryCard category={item} />

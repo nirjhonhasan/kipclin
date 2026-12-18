@@ -5,6 +5,7 @@ import { Ban, Check, UserCog, X } from "lucide-react"
 import { FormError } from "@/components/auth/form-error"
 import { Button } from "@/components/ui/button"
 import { Label } from "@/components/ui/label"
+import { SelectBox } from "@/components/ui/select-box"
 import { changeRequest } from "@/lib/actions"
 import type { Operator } from "@/lib/api"
 import { primaryButtonStyle } from "@/lib/styles"
@@ -54,10 +55,7 @@ export function RequestActions({ id, status, operatorId, operators }: { id: numb
         {active.length === 0 ? (
           <p className="rounded-lg bg-yellow-50 p-3 text-sm text-yellow-800">There is no operator yet. Make a user an operator first.</p>
         ) : (
-          <select id="operatorId" name="operatorId" defaultValue={status === "REQUESTED" ? "" : operatorId ?? ""} className={`${box} h-11`}>
-            <option value="" disabled>Choose an operator</option>
-            {active.map((operator) => <option key={operator.id} value={operator.id}>{operator.name} ({operator.email})</option>)}
-          </select>
+          <SelectBox id="operatorId" name="operatorId" placeholder="Choose an operator" defaultValue={status === "REQUESTED" ? "" : operatorId ?? ""} options={active.map((operator) => ({ value: String(operator.id), label: `${operator.name} (${operator.email})` }))} />
         )}
         <Button type="submit" disabled={Boolean(loading) || active.length === 0} className={`h-11 px-5 ${primaryButtonStyle}`}>
           {status === "REQUESTED" ? <Check /> : <UserCog />}

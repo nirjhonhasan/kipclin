@@ -30,7 +30,7 @@ export function NotificationsBell({ notifications }: { notifications: AppNotific
   }, [])
 
   return (
-    <div ref={box} className="relative">
+    <div ref={box} className="sm:relative">
       <button
         type="button"
         onClick={() => setOpen(!open)}
@@ -55,7 +55,7 @@ export function NotificationsBell({ notifications }: { notifications: AppNotific
             exit={{ opacity: 0, scale: 0.95, y: -6 }}
             transition={{ duration: 0.15 }}
             style={{ transformOrigin: "top right" }}
-            className="absolute right-0 z-50 mt-2 w-80 max-w-[calc(100vw-2rem)] rounded-xl border border-border bg-card p-2 shadow-lg"
+            className="fixed inset-x-3 top-[4.25rem] z-50 rounded-xl border border-border bg-card p-2 shadow-lg sm:absolute sm:inset-x-auto sm:top-auto sm:right-0 sm:mt-2 sm:w-80"
           >
             <div className="flex items-center justify-between px-3 py-2">
               <p className="font-heading font-semibold">Notifications</p>

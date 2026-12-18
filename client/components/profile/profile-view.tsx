@@ -77,7 +77,7 @@ export function ProfileView({ initialUser }: { initialUser: ProfileUser }) {
         </Container>
       </MouseBanner>
 
-      <Container className="relative -mt-20 grid items-start gap-6 lg:grid-cols-3">
+      <Container className="relative -mt-20 grid grid-cols-1 items-start gap-6 lg:grid-cols-3">
         {/* left: photo and facts */}
         <m.aside
           initial={{ opacity: 0, y: 30 }}

@@ -27,7 +27,7 @@ export default async function AdminOperatorPage({ params }: { params: Promise<{ 
         <span className={`rounded-full px-3 py-1 text-xs font-semibold ${operator.isActive ? "bg-lime-100 text-lime-800" : "bg-slate-100 text-slate-600"}`}>{operator.isActive ? "Active" : "Deactivated"}</span>
       </Reveal>
 
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <StatCard index={0} icon={<ClipboardList className="size-6" />} label="Assigned requests" value={operator.assigned} note="All time" />
         <StatCard index={1} icon={<CheckCheck className="size-6" />} label="Completed" value={operator.completed} note="Fully recycled" />
       </div>

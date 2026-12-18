@@ -27,7 +27,7 @@ export default async function CheckoutPage({ params }: { params: Promise<{ id: s
         <ArrowLeft className="size-4" /> Back to {request.requestNumber}
       </Link>
 
-      <div className="grid items-start gap-6 lg:grid-cols-5">
+      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-5">
         {/* summary */}
         <Reveal immediate className="rounded-3xl bg-ink p-6 text-white lg:col-span-2 lg:sticky lg:top-6">
           <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-sm text-primary ring-1 ring-white/15">
@@ -59,7 +59,7 @@ export default async function CheckoutPage({ params }: { params: Promise<{ id: s
         </Reveal>
 
         {/* card form */}
-        <Reveal immediate delay={0.1} className="lg:col-span-3">
+        <Reveal immediate delay={0.1} className="min-w-0 lg:col-span-3">
           {checkout.clientSecret ? (
             <StripeCheckout clientSecret={checkout.clientSecret} />
           ) : (

@@ -10,7 +10,7 @@ import { formatDate, formatMoney } from "@/lib/status"
 // One card for each request. Same size, same layout.
 export function RequestList({ requests }: { requests: PickupRequest[] }) {
   return (
-    <ul className="mt-6 grid gap-4 md:grid-cols-2">
+    <ul className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
       {requests.map((request, index) => (
         <m.li
           key={request.id}

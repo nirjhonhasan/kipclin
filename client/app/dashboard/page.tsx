@@ -1,5 +1,5 @@
 import { headers } from "next/headers"
-import { CircleDollarSign, Clock4, Recycle, Scale } from "lucide-react"
+import { CalendarCheck, CheckCheck, CircleDollarSign, ClipboardList, Hourglass, Scale } from "lucide-react"
 import { ActivityChart } from "@/components/dashboard/activity-chart"
 import { CategoryChart } from "@/components/dashboard/category-chart"
 import { NextPickup } from "@/components/dashboard/next-pickup"
@@ -54,6 +54,7 @@ export default async function DashboardPage() {
     .map(([name, kg]) => ({ name, kg: round(kg) }))
     .filter((item) => item.kg > 0)
     .sort((a, b) => b.kg - a.kg)
+  const count = (status: string) => stats.byStatus[status] ?? 0
   const nextPickup = requests
     .filter((request) => request.status === "SCHEDULED")
     .sort((a, b) => (a.scheduledDate ?? "").localeCompare(b.scheduledDate ?? ""))[0]
@@ -62,19 +63,21 @@ export default async function DashboardPage() {
     <main className="mx-auto w-full max-w-7xl space-y-6 p-4 sm:p-6">
       <WelcomeBanner greeting={greeting} name={firstName} amountDue={stats.amountDue} activeRequests={stats.activeRequests} />
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <StatCard index={0} icon={<Clock4 className="size-6" />} label="Total requests" value={stats.totalRequests} note={`${stats.activeRequests} still active`} />
-        <StatCard index={1} icon={<Scale className="size-6" />} label="Waste collected" value={round(stats.totalCollectedKg)} decimals={1} suffix=" kg" note={`${categories.length} categories`} />
-        <StatCard index={2} icon={<Recycle className="size-6" />} label="Recycled" value={round(stats.recyclableKg)} decimals={1} suffix=" kg" note={`${formatKg(stats.nonRecyclableKg)} not recyclable`} />
-        <StatCard index={3} icon={<CircleDollarSign className="size-6" />} label="Total paid" value={stats.totalPaid} decimals={0} prefix="BDT " note={stats.amountDue > 0 ? `BDT ${stats.amountDue} still due` : "Nothing due"} />
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <StatCard index={0} icon={<ClipboardList className="size-6" />} label="Total requests" value={stats.totalRequests} note={`${stats.activeRequests} still active`} />
+        <StatCard index={1} icon={<Hourglass className="size-6" />} label="Pending requests" value={count("REQUESTED")} note="Waiting for approval" />
+        <StatCard index={2} icon={<CalendarCheck className="size-6" />} label="Scheduled pickups" value={count("SCHEDULED")} note="Date and time confirmed" />
+        <StatCard index={3} icon={<CheckCheck className="size-6" />} label="Completed collections" value={count("COMPLETED")} note="Collected and recycled" />
+        <StatCard index={4} icon={<Scale className="size-6" />} label="Total waste collected" value={round(stats.totalCollectedKg)} decimals={1} suffix=" kg" note={`${formatKg(stats.recyclableKg)} recycled`} />
+        <StatCard index={5} icon={<CircleDollarSign className="size-6" />} label="Total amount paid" value={stats.totalPaid} decimals={0} prefix="BDT " note={stats.amountDue > 0 ? `BDT ${stats.amountDue} still due` : "Nothing due"} />
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <ActivityChart data={months} />
         <NextPickup request={nextPickup} />
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <StatusChart byStatus={stats.byStatus} total={stats.totalRequests} />
         <CategoryChart data={categories} />
         <RecyclingChart recyclableKg={stats.recyclableKg} nonRecyclableKg={stats.nonRecyclableKg} />

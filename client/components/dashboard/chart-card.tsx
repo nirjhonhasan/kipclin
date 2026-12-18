@@ -10,7 +10,7 @@ export function ChartCard({ title, text, action, className, delay = 0, children 
       initial={{ opacity: 0, y: 24 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay, ease: "easeOut" }}
-      className={cn("rounded-2xl bg-card p-5 ring-1 ring-foreground/10 sm:p-6", className)}
+      className={cn("min-w-0 rounded-2xl bg-card p-5 ring-1 ring-foreground/10 sm:p-6", className)}
     >
       <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
         <div>

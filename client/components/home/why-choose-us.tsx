@@ -23,7 +23,7 @@ export function WhyChooseUs() {
           title="Waste collection you can trust"
           text="We keep every step simple, clear and fair, from the first request to the final recycling."
         />
-        <Stagger onScroll className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <Stagger onScroll className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {reasons.map((reason) => (
             <StaggerItem key={reason.title} className="h-full">
               <Card className="group h-full transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lg">

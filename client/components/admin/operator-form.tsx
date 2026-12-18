@@ -65,7 +65,7 @@ export function OperatorForm() {
                 <div className="space-y-4">
                   <p className="flex items-center gap-2 font-heading text-lg font-semibold"><Check className="size-5 text-deep" /> Operator created</p>
                   <p className="text-sm text-muted-foreground">Give these login details to the operator. <strong>The password is shown only once.</strong></p>
-                  <dl className="grid gap-3 rounded-xl bg-secondary p-4 text-sm sm:grid-cols-2">
+                  <dl className="grid grid-cols-1 gap-3 rounded-xl bg-secondary p-4 text-sm sm:grid-cols-2">
                     <div><dt className="text-muted-foreground">Email</dt><dd className="font-medium">{created.email}</dd></div>
                     <div><dt className="flex items-center gap-1 text-muted-foreground"><KeyRound className="size-3.5" /> Temporary password</dt><dd className="font-mono font-medium">{created.password}</dd></div>
                   </dl>
@@ -77,7 +77,7 @@ export function OperatorForm() {
               ) : (
                 <Stagger>
                   <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
-                    <div className="grid gap-4 sm:grid-cols-2">
+                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                       <FormField name="name" label="Full name" error={errors.name} autoComplete="off" />
                       <FormField name="phone" label="Phone" type="tel" error={errors.phone} placeholder="01712345678" autoComplete="off" />
                     </div>

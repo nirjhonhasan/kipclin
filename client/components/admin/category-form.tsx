@@ -67,7 +67,7 @@ export function CategoryForm({ category, onDone }: { category: Category | null; 
       <h2 className="mb-4 font-heading text-xl font-semibold">{category ? `Edit ${category.name}` : "Add a category"}</h2>
       <Stagger>
         <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <FormField name="name" label="Name" defaultValue={category?.name} error={errors.name} />
             <FormField name="pricePerKg" label="Price per kg (BDT)" type="number" defaultValue={category ? String(category.pricePerKg) : ""} error={errors.pricePerKg} hint={`At least BDT ${MIN_PRICE} per kg, so a 5 kg request can be paid by card.`} />
           </div>

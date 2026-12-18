@@ -1,4 +1,4 @@
-import { CheckCheck, ClipboardList, Percent, Scale } from "lucide-react"
+import { CalendarCheck, CheckCheck, ClipboardList, PackageCheck, Scale, UserCheck } from "lucide-react"
 import { Container } from "@/components/container"
 import { CategoryChart } from "@/components/dashboard/category-chart"
 import { CenterChart } from "@/components/dashboard/center-chart"
@@ -57,31 +57,33 @@ export default async function OperatorDashboardPage() {
   const order = ["SCHEDULED", "APPROVED", "PAID"]
   const tasks = requests.filter((request) => taskStatuses.includes(request.status)).sort((a, b) => order.indexOf(a.status) - order.indexOf(b.status))
 
-  const total = stats.recyclableKg + stats.nonRecyclableKg
-  const rate = total > 0 ? Math.round((stats.recyclableKg / total) * 100) : 0
+  // every request that was picked up (COLLECTED moves on to AWAITING_PAYMENT at once, so we count all later statuses)
+  const collected = ["COLLECTED", "AWAITING_PAYMENT", "PAID", "COMPLETED"].reduce((sum, status) => sum + (stats.byStatus[status] ?? 0), 0)
 
   return (
     <main className="mx-auto w-full max-w-7xl space-y-6 p-4 sm:p-6">
       <WorkQueue counts={{ toSchedule: stats.toSchedule, toCollect: stats.toCollect, toProcess: stats.toProcess }} />
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <StatCard index={0} icon={<ClipboardList className="size-6" />} label="Assigned requests" value={stats.totalRequests} note={`${tasks.length} need action`} />
-        <StatCard index={1} icon={<CheckCheck className="size-6" />} label="Completed" value={stats.completed} note="Fully recycled" />
-        <StatCard index={2} icon={<Scale className="size-6" />} label="Waste collected" value={round(stats.totalCollectedKg)} decimals={1} suffix=" kg" note={`${categories.length} categories`} />
-        <StatCard index={3} icon={<Percent className="size-6" />} label="Recycling rate" value={rate} suffix="%" note={`${round(stats.recyclableKg)} kg recycled`} />
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <StatCard index={0} icon={<ClipboardList className="size-6" />} label="Total assigned" value={stats.totalRequests} note={`${tasks.length} need action`} />
+        <StatCard index={1} icon={<UserCheck className="size-6" />} label="New assigned" value={stats.toSchedule} note="Waiting for a pickup date" />
+        <StatCard index={2} icon={<CalendarCheck className="size-6" />} label="Scheduled pickups" value={stats.toCollect} note="Ready to collect" />
+        <StatCard index={3} icon={<PackageCheck className="size-6" />} label="Collected" value={collected} note="Waste picked up so far" />
+        <StatCard index={4} icon={<CheckCheck className="size-6" />} label="Completed" value={stats.completed} note="Fully recycled" />
+        <StatCard index={5} icon={<Scale className="size-6" />} label="Total waste collected" value={round(stats.totalCollectedKg)} decimals={1} suffix=" kg" note={`${categories.length} categories`} />
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <MonthlyBars data={months} />
         <StatusChart byStatus={stats.byStatus} total={stats.totalRequests} />
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <RecyclingSplitChart data={split} />
         <RecyclingChart recyclableKg={stats.recyclableKg} nonRecyclableKg={stats.nonRecyclableKg} />
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <CategoryChart data={categories} />
         <CenterChart data={byCenter} />
       </div>

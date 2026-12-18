@@ -189,6 +189,20 @@ No horizontal page scrolling.
 
 Every data screen has loading, empty, error and success states.
 
+### Dashboard number cards
+Each overview has the cards the assignment lists, built from the same stats endpoint (no new API):
+- **Customer** (6): Total requests, Pending (REQUESTED), Scheduled, Completed, Total waste collected, Total amount paid.
+- **Operator** (6): Total assigned, New assigned (APPROVED), Scheduled, Collected (picked up so far: COLLECTED, AWAITING_PAYMENT, PAID or COMPLETED), Completed, Total waste collected.
+- **Admin** (9): Total customers, Total operators, Total requests, Pending (REQUESTED), Scheduled, Completed, Total waste collected, Total recycled waste, Total revenue.
+The cards sit in 1, 2 or 3 columns by screen width, and the charts stay below them.
+
+### Mobile layout rules
+- Every grid that changes at `sm`, `md` or `lg` also has `grid-cols-1`; without it a wide child (chart, card form) makes the whole page wider than the phone.
+- Chart cards and the Stripe form box have `min-w-0`.
+- The request list is a table only from 1280px (`xl`); phones and tablets show one card for each request.
+- The notification dropdown is a full-width panel below the top bar on phones and a 320px dropdown from `sm`.
+- Checked at 320, 360, 768, 1024 and 1280px.
+
 ### AI Assistant
 `/dashboard/assistant`: one chat card with example questions, message bubbles, a "Thinking..." state and an error message. The server action `askAssistant` calls `POST /ai/chat`.
 

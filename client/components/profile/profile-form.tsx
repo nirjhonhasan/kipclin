@@ -52,7 +52,7 @@ export function ProfileForm({ user }: { user: ProfileUser }) {
       </StaggerItem>
 
       <form onSubmit={handleSubmit} noValidate className="mt-6 flex flex-col gap-4">
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <FormField name="name" label="Full name" defaultValue={user.name} error={errors.name} autoComplete="name" />
           <FormField name="phone" label="Phone" type="tel" defaultValue={user.phone} error={errors.phone} autoComplete="tel" placeholder="01712345678" />
         </div>

@@ -15,7 +15,7 @@ const tips = [
 export function Awareness() {
   return (
     <section className="bg-ink py-16 text-white lg:py-24">
-      <Container className="grid items-center gap-12 lg:grid-cols-2">
+      <Container className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
         <Reveal>
           <SectionLabel align="left" dark>Recycling Awareness</SectionLabel>
           <h2 className="mt-4 font-heading text-3xl font-semibold sm:text-4xl">Small habits make a clean city</h2>
@@ -24,7 +24,7 @@ export function Awareness() {
             landfill.
           </p>
         </Reveal>
-        <Stagger onScroll className="grid gap-4 sm:grid-cols-2">
+        <Stagger onScroll className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           {tips.map((tip) => (
             <StaggerItem key={tip.title} className="h-full">
               <div className="h-full rounded-xl bg-white/5 p-5 ring-1 ring-white/10 transition-all duration-300 hover:-translate-y-1 hover:bg-white/10 hover:ring-primary">

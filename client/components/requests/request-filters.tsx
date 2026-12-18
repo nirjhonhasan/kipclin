@@ -1,21 +1,22 @@
 "use client"
 
+import { useRef } from "react"
 import { useRouter } from "next/navigation"
 import { Search } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
+import { SelectBox } from "@/components/ui/select-box"
 import { statusInfo } from "@/lib/status"
 import { primaryButtonStyle } from "@/lib/styles"
-
-const select = "h-11 rounded-lg border border-input bg-card px-3 text-base outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
 
 // Search box, status filter and date sort. They change the address (?search=&status=&sort=),
 // and the page reads them again from the server.
 export function RequestFilters({ search, status, sort, basePath = "/dashboard/requests", paymentStatus }: { search: string; status: string; sort: string; basePath?: string; paymentStatus?: string }) {
   const router = useRouter()
+  const form = useRef<HTMLFormElement>(null)
 
-  function apply(form: HTMLFormElement) {
-    const data = Object.fromEntries(new FormData(form).entries()) as Record<string, string>
+  function apply(override: Record<string, string> = {}) {
+    const data = { ...Object.fromEntries(new FormData(form.current!).entries()), ...override } as Record<string, string>
     const query = new URLSearchParams()
     for (const [key, value] of Object.entries(data)) if (value.trim()) query.set(key, value.trim())
     router.push(`${basePath}?${query}`)
@@ -23,9 +24,10 @@ export function RequestFilters({ search, status, sort, basePath = "/dashboard/re
 
   return (
     <form
+      ref={form}
       onSubmit={(event) => {
         event.preventDefault()
-        apply(event.currentTarget)
+        apply()
       }}
       className={`mt-6 grid gap-3 rounded-2xl bg-card p-4 ring-1 ring-foreground/10 ${paymentStatus === undefined ? "sm:grid-cols-[1fr_auto_auto_auto]" : "sm:grid-cols-[1fr_auto_auto_auto_auto]"}`}
     >
@@ -34,24 +36,11 @@ export function RequestFilters({ search, status, sort, basePath = "/dashboard/re
         <Input name="search" defaultValue={search} placeholder="Search by number or customer name" aria-label="Search" className="h-11 pl-9" />
       </div>
       {/* a new choice applies at once */}
-      <select name="status" defaultValue={status} aria-label="Status" onChange={(event) => apply(event.currentTarget.form!)} className={select}>
-        <option value="">All statuses</option>
-        {Object.entries(statusInfo).map(([key, info]) => (
-          <option key={key} value={key}>{info.label}</option>
-        ))}
-      </select>
+      <SelectBox name="status" label="Status" defaultValue={status} onChange={(value) => apply({ status: value })} options={[{ value: "", label: "All statuses" }, ...Object.entries(statusInfo).map(([key, info]) => ({ value: key, label: info.label }))]} />
       {paymentStatus !== undefined && (
-        <select name="paymentStatus" defaultValue={paymentStatus} aria-label="Payment status" onChange={(event) => apply(event.currentTarget.form!)} className={select}>
-          <option value="">All payments</option>
-          {["UNPAID", "PENDING", "PAID", "FAILED"].map((value) => (
-            <option key={value} value={value}>{value.charAt(0) + value.slice(1).toLowerCase()}</option>
-          ))}
-        </select>
+        <SelectBox name="paymentStatus" label="Payment status" defaultValue={paymentStatus} onChange={(value) => apply({ paymentStatus: value })} options={[{ value: "", label: "All payments" }, ...["UNPAID", "PENDING", "PAID", "FAILED"].map((value) => ({ value, label: value.charAt(0) + value.slice(1).toLowerCase() }))]} />
       )}
-      <select name="sort" defaultValue={sort} aria-label="Sort by date" onChange={(event) => apply(event.currentTarget.form!)} className={select}>
-        <option value="">Newest first</option>
-        <option value="oldest">Oldest first</option>
-      </select>
+      <SelectBox name="sort" label="Sort by date" defaultValue={sort} onChange={(value) => apply({ sort: value })} options={[{ value: "", label: "Newest first" }, { value: "oldest", label: "Oldest first" }]} />
       <Button type="submit" className={`h-11 px-6 ${primaryButtonStyle}`}>Search</Button>
     </form>
   )

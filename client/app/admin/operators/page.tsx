@@ -25,7 +25,7 @@ export default async function AdminOperatorsPage() {
           <p className="mt-1 text-muted-foreground">Add an operator to start assigning requests.</p>
         </div>
       ) : (
-        <ul className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <ul className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
           {operators.map((operator, index) => <OperatorCard key={operator.id} operator={operator} index={index} />)}
         </ul>
       )}

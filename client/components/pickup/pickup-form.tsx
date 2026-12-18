@@ -11,6 +11,7 @@ import { SubmitButton } from "@/components/auth/submit-button"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
+import { SelectBox } from "@/components/ui/select-box"
 import { createPickupRequest } from "@/lib/actions"
 import type { Area, Category } from "@/lib/api"
 import { primaryButtonStyle } from "@/lib/styles"
@@ -128,7 +129,7 @@ export function PickupForm({ categories, areas }: { categories: Category[]; area
         <m.div {...panel(0)}>
           <h2 className="font-heading text-xl font-semibold">What waste do you have?</h2>
           <p className="text-sm text-muted-foreground">Choose the categories and tell us the weight. This is only an estimate. The total must be at least {MIN_WEIGHT} kg.</p>
-          <div className="mt-5 grid items-start gap-3 sm:grid-cols-2">
+          <div className="mt-5 grid grid-cols-1 items-start gap-3 sm:grid-cols-2">
             {categories.map((category) => {
               const on = selected.includes(category.id)
               return (
@@ -159,13 +160,10 @@ export function PickupForm({ categories, areas }: { categories: Category[]; area
         <m.div {...panel(1)}>
           <h2 className="font-heading text-xl font-semibold">Where and when?</h2>
           <p className="text-sm text-muted-foreground">We collect from your door in these areas.</p>
-          <div className="mt-5 grid gap-4 sm:grid-cols-2">
+          <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div className="flex flex-col gap-2">
               <Label htmlFor="areaId" className="text-base">Area</Label>
-              <select id="areaId" name="areaId" defaultValue="" aria-invalid={errors.areaId ? true : undefined} className={`${box} h-11`}>
-                <option value="" disabled>Choose your area</option>
-                {areas.map((area) => <option key={area.id} value={area.id}>{area.name}, {area.city}</option>)}
-              </select>
+              <SelectBox id="areaId" name="areaId" placeholder="Choose your area" invalid={Boolean(errors.areaId)} options={areas.map((area) => ({ value: String(area.id), label: `${area.name}, ${area.city}` }))} />
               {errors.areaId && <p className="text-sm text-destructive">{errors.areaId}</p>}
             </div>
             <div className="flex flex-col gap-2">
@@ -180,10 +178,7 @@ export function PickupForm({ categories, areas }: { categories: Category[]; area
             </div>
             <div className="flex flex-col gap-2">
               <Label htmlFor="preferredSlot" className="text-base">Time slot</Label>
-              <select id="preferredSlot" name="preferredSlot" defaultValue="" aria-invalid={errors.preferredSlot ? true : undefined} className={`${box} h-11`}>
-                <option value="" disabled>Choose a time</option>
-                {SLOTS.map((slot) => <option key={slot} value={slot}>{slot}</option>)}
-              </select>
+              <SelectBox id="preferredSlot" name="preferredSlot" placeholder="Choose a time" invalid={Boolean(errors.preferredSlot)} options={SLOTS.map((slot) => ({ value: slot, label: slot }))} />
               {errors.preferredSlot && <p className="text-sm text-destructive">{errors.preferredSlot}</p>}
             </div>
             <div className="flex flex-col gap-2 sm:col-span-2">
@@ -210,7 +205,7 @@ export function PickupForm({ categories, areas }: { categories: Category[]; area
                   </li>
                 ))}
               </ul>
-              <dl className="grid gap-3 rounded-2xl bg-secondary p-4 text-sm sm:grid-cols-2">
+              <dl className="grid grid-cols-1 gap-3 rounded-2xl bg-secondary p-4 text-sm sm:grid-cols-2">
                 <div><dt className="text-muted-foreground">Address</dt><dd className="font-medium">{review.address}, {areas.find((a) => String(a.id) === review.areaId)?.name}</dd></div>
                 <div><dt className="text-muted-foreground">Pickup</dt><dd className="font-medium">{review.preferredDate} · {review.preferredSlot}</dd></div>
                 {review.instructions && <div className="sm:col-span-2"><dt className="text-muted-foreground">Instructions</dt><dd className="font-medium">{review.instructions}</dd></div>}

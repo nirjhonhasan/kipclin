@@ -18,7 +18,7 @@ const actions: Record<string, { label: string; icon: typeof Truck }> = {
 // The requests that need work now, with the next action for each one.
 export function TaskList({ title, text, empty, basePath, requests, areaNames }: { title: string; text: string; empty: string; basePath: string; requests: PickupRequest[]; areaNames: Record<number, string> }) {
   return (
-    <m.section initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.7 }} className="rounded-2xl bg-card p-5 ring-1 ring-foreground/10 sm:p-6">
+    <m.section initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.7 }} className="min-w-0 rounded-2xl bg-card p-5 ring-1 ring-foreground/10 sm:p-6">
       <div className="mb-4 flex items-center justify-between">
         <div>
           <h3 className="font-heading text-lg font-semibold">{title}</h3>
@@ -32,7 +32,7 @@ export function TaskList({ title, text, empty, basePath, requests, areaNames }: 
       {requests.length === 0 ? (
         <p className="rounded-xl border border-dashed border-deep/30 p-8 text-center text-muted-foreground">{empty}</p>
       ) : (
-        <ul className="grid gap-3 lg:grid-cols-2">
+        <ul className="grid grid-cols-1 gap-3 lg:grid-cols-2">
           {requests.map((request, index) => {
             const action = actions[request.status]
             return (
@@ -40,7 +40,7 @@ export function TaskList({ title, text, empty, basePath, requests, areaNames }: 
                 <Link href={`${basePath}/${request.id}`} className="group block h-full rounded-xl p-4 ring-1 ring-foreground/10 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:ring-primary">
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
-                      <p className="font-medium">{request.requestNumber}</p>
+                      <p className="font-medium break-all">{request.requestNumber}</p>
                       <p className="truncate text-sm text-muted-foreground">{request.customerName}</p>
                     </div>
                     <StatusBadge status={request.status} />

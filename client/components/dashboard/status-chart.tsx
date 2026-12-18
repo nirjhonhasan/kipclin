@@ -32,9 +32,9 @@ export function StatusChart({ byStatus, total }: { byStatus: Record<string, numb
       </div>
       <ul className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1 text-sm">
         {data.map((item) => (
-          <li key={item.status} className="flex items-center gap-2">
-            <span className="size-2.5 rounded-full" style={{ background: item.fill }} />
-            <span className="truncate text-muted-foreground">{item.name}</span>
+          <li key={item.status} className="flex items-start gap-2">
+            <span className="mt-1.5 size-2.5 shrink-0 rounded-full" style={{ background: item.fill }} />
+            <span className="min-w-0 text-muted-foreground">{item.name}</span>
             <span className="ml-auto font-medium">{item.count}</span>
           </li>
         ))}

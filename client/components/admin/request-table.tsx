@@ -11,11 +11,45 @@ const payment: Record<string, string> = {
   FAILED: "bg-red-100 text-red-800",
 }
 
-// All requests in a table: number, customer, status, payment, operator, fee and date.
+// All requests. Wide screens (1280px and more) show a table; phones and tablets show one card for each request.
 export function RequestTable({ requests, basePath = "/admin/requests", hideOperator = false }: { requests: PickupRequest[]; basePath?: string; hideOperator?: boolean }) {
+  const paymentBadge = (value: string) => `inline-block rounded-full px-3 py-1 text-xs font-semibold ${payment[value] ?? payment.UNPAID}`
+
   return (
-    <div className="mt-6 overflow-x-auto rounded-2xl bg-card ring-1 ring-foreground/10">
-      <table className="w-full min-w-[820px] text-left text-sm">
+    <>
+    <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:hidden">
+      {requests.map((request) => (
+        <li key={request.id} className="rounded-2xl bg-card p-4 ring-1 ring-foreground/10">
+          <div className="flex items-start justify-between gap-3">
+            <div className="min-w-0">
+              <p className="font-medium break-all">{request.requestNumber}</p>
+              <p className="text-xs text-muted-foreground">{formatDate(request.createdAt)}</p>
+            </div>
+            <StatusBadge status={request.status} />
+          </div>
+          <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">
+            <dt className="text-muted-foreground">Customer</dt>
+            <dd className="text-right">{request.customerName}</dd>
+            {!hideOperator && (
+              <>
+                <dt className="text-muted-foreground">Operator</dt>
+                <dd className="text-right">{request.operatorName ?? <span className="text-muted-foreground">Not assigned</span>}</dd>
+              </>
+            )}
+            <dt className="text-muted-foreground">Payment</dt>
+            <dd className="text-right"><span className={paymentBadge(request.paymentStatus)}>{request.paymentStatus}</span></dd>
+            <dt className="text-muted-foreground">Fee</dt>
+            <dd className="text-right font-medium">{formatMoney(request.finalFee ?? request.estimatedFee)}</dd>
+          </dl>
+          <Link href={`${basePath}/${request.id}`} className="group mt-3 flex h-11 items-center justify-center gap-1 rounded-lg bg-secondary font-medium text-deep">
+            Open <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+          </Link>
+        </li>
+      ))}
+    </ul>
+
+    <div className="mt-6 hidden overflow-x-auto rounded-2xl bg-card ring-1 ring-foreground/10 xl:block">
+      <table className="w-full text-left text-sm">
         <thead className="border-b bg-secondary/60 text-muted-foreground">
           <tr>
             {["Request", "Customer", "Status", "Payment", "Operator", "Fee", ""].filter((head) => !(hideOperator && head === "Operator")).map((head) => (
@@ -33,7 +67,7 @@ export function RequestTable({ requests, basePath = "/admin/requests", hideOpera
               <td className="px-4 py-3">{request.customerName}</td>
               <td className="px-4 py-3"><StatusBadge status={request.status} /></td>
               <td className="px-4 py-3">
-                <span className={`inline-block rounded-full px-3 py-1 text-xs font-semibold ${payment[request.paymentStatus] ?? payment.UNPAID}`}>{request.paymentStatus}</span>
+                <span className={paymentBadge(request.paymentStatus)}>{request.paymentStatus}</span>
               </td>
               {!hideOperator && <td className="px-4 py-3">{request.operatorName ?? <span className="text-muted-foreground">Not assigned</span>}</td>}
               <td className="px-4 py-3 font-medium">{formatMoney(request.finalFee ?? request.estimatedFee)}</td>
@@ -47,5 +81,6 @@ export function RequestTable({ requests, basePath = "/admin/requests", hideOpera
         </tbody>
       </table>
     </div>
+    </>
   )
 }

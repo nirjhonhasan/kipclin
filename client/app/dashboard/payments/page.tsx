@@ -39,7 +39,7 @@ export default async function PaymentsPage() {
         <p className="mt-1 text-muted-foreground">Your payment history and the fees you still need to pay.</p>
       </Reveal>
 
-      <Stagger className="mt-6 grid gap-4 sm:grid-cols-3">
+      <Stagger className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
         {cards.map((card) => (
           <StaggerItem key={card.label}>
             <div className="h-full rounded-2xl bg-card p-5 ring-1 ring-foreground/10 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">

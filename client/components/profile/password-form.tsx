@@ -100,7 +100,7 @@ export function PasswordForm() {
             <Stagger>
               <form ref={form} onSubmit={handleSubmit} noValidate className="mt-6 flex flex-col gap-4 border-t border-border pt-6">
                 <FormField name="currentPassword" label="Current password" type="password" error={errors.currentPassword} autoComplete="current-password" />
-                <div className="grid gap-4 sm:grid-cols-2">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <FormField name="newPassword" label="New password" type="password" error={errors.newPassword} autoComplete="new-password" />
                   <FormField name="confirmPassword" label="Confirm new password" type="password" error={errors.confirmPassword} autoComplete="new-password" />
                 </div>

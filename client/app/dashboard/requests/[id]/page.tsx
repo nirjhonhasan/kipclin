@@ -54,7 +54,7 @@ export default async function RequestDetailsPage({ params }: { params: Promise<{
 
       <CancelRequest id={request.id} status={request.status} />
 
-      <div className="grid gap-6 lg:grid-cols-5">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-5">
         <Reveal immediate delay={0.1} className={`${card} lg:col-span-2`}>
           <h2 className="mb-5 font-heading text-lg font-semibold">Status timeline</h2>
           <RequestTimeline history={request.history ?? []} status={request.status} />

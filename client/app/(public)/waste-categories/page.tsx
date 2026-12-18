@@ -25,7 +25,7 @@ export default async function WasteCategoriesPage() {
               No categories yet. Please check again soon.
             </p>
           ) : (
-            <Stagger className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <Stagger className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {categories.map((category) => (
                 <StaggerItem key={category.id} className="h-full">
                   <CategoryCard category={category} />

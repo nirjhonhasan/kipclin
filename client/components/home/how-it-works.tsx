@@ -17,7 +17,7 @@ export function HowItWorks() {
     <section className="py-16 lg:py-24">
       <Container>
         <SectionHeading label="How It Works" title="Five easy steps" text="From your request to recycling, this is what happens." />
-        <Stagger onScroll className="relative grid gap-10 sm:grid-cols-2 lg:grid-cols-5 lg:gap-6">
+        <Stagger onScroll className="relative grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-5 lg:gap-6">
           {/* the line that joins the steps (large screens only) */}
           <div aria-hidden className="absolute top-10 right-[10%] left-[10%] hidden border-t-2 border-dashed border-primary lg:block" />
           {steps.map((step, index) => (

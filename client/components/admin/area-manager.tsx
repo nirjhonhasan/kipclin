@@ -47,7 +47,7 @@ export function AreaManager({ areas }: { areas: Area[] }) {
           <p className="mt-1 text-muted-foreground">Add the first area. Customers can choose only active areas.</p>
         </div>
       ) : (
-        <ul className="mt-6 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+        <ul className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
           {areas.map((area, index) => (
             <AreaCard key={area.id} area={area} index={index} onEdit={() => { setNotice(""); setEditing(area); window.scrollTo({ top: 0, behavior: "smooth" }) }} onNotice={setNotice} />
           ))}

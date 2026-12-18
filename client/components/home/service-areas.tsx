@@ -17,7 +17,7 @@ export function ServiceAreas({ areas }: { areas: Area[] }) {
             Service areas will appear here soon.
           </p>
         ) : (
-          <Stagger onScroll className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <Stagger onScroll className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {areas.slice(0, 8).map((area) => (
               <StaggerItem key={area.id} className="h-full">
                 <Card className="group h-full transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lg">

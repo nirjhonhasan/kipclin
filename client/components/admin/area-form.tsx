@@ -41,7 +41,7 @@ export function AreaForm({ area, onDone }: { area: Area | null; onDone: (message
       <h2 className="mb-4 font-heading text-xl font-semibold">{area ? `Edit ${area.name}` : "Add a service area"}</h2>
       <Stagger>
         <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <FormField name="name" label="Area name" defaultValue={area?.name} error={errors.name} />
             <FormField name="city" label="City" defaultValue={area?.city ?? "Dhaka"} error={errors.city} />
           </div>

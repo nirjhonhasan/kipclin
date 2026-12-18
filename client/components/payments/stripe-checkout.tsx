@@ -11,7 +11,7 @@ const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY 
 export function StripeCheckout({ clientSecret }: { clientSecret: string }) {
   const [options] = useState({ clientSecret })
   return (
-    <div className="overflow-hidden rounded-2xl bg-white ring-1 ring-foreground/10">
+    <div className="w-full min-w-0 overflow-hidden rounded-2xl bg-white ring-1 ring-foreground/10 [&_iframe]:!w-full">
       <EmbeddedCheckoutProvider stripe={stripePromise} options={options}>
         <EmbeddedCheckout />
       </EmbeddedCheckoutProvider>

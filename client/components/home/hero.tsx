@@ -59,7 +59,7 @@ export function Hero() {
         transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }}
       />
 
-      <Container className="grid items-center gap-10 py-10 lg:grid-cols-2 lg:gap-12">
+      <Container className="grid grid-cols-1 items-center gap-10 py-10 lg:grid-cols-2 lg:gap-12">
         {/* Text side: everything appears one after another */}
         <Stagger>
           <StaggerItem>

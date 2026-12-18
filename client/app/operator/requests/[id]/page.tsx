@@ -36,7 +36,7 @@ export default async function OperatorRequestPage({ params }: { params: Promise<
         <StatusBadge status={request.status} />
       </Reveal>
 
-      <div className="grid gap-6 lg:grid-cols-5">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-5">
         <div className="space-y-6 lg:col-span-2">
           <Reveal immediate delay={0.1} className={card}>
             <h2 className="mb-4 font-heading text-lg font-semibold">Next step</h2>

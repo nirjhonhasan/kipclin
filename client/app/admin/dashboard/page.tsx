@@ -1,4 +1,4 @@
-import { CircleDollarSign, ClipboardList, Scale, UsersRound } from "lucide-react"
+import { CalendarCheck, CheckCheck, CircleDollarSign, ClipboardList, Hourglass, Recycle, Scale, UserCog, UsersRound } from "lucide-react"
 import { Container } from "@/components/container"
 import { AdminBanner } from "@/components/dashboard/admin-banner"
 import { CategoryChart } from "@/components/dashboard/category-chart"
@@ -50,24 +50,29 @@ export default async function AdminDashboardPage() {
     <main className="mx-auto w-full max-w-7xl space-y-6 p-4 sm:p-6">
       <AdminBanner counts={stats} />
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <StatCard index={0} icon={<CircleDollarSign className="size-6" />} label="Total revenue" value={stats.totalRevenue} prefix="BDT " note={`BDT ${stats.awaitingPaymentAmount} still to be paid`} />
-        <StatCard index={1} icon={<ClipboardList className="size-6" />} label="Total requests" value={stats.totalRequests} note={`${stats.toApprove} waiting for approval`} />
-        <StatCard index={2} icon={<UsersRound className="size-6" />} label="Customers" value={stats.totalCustomers} note={`${stats.totalOperators} operators`} />
-        <StatCard index={3} icon={<Scale className="size-6" />} label="Waste collected" value={round(stats.totalCollectedKg)} decimals={1} suffix=" kg" note={`${categories.length} categories`} />
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <StatCard index={0} icon={<UsersRound className="size-6" />} label="Total customers" value={stats.totalCustomers} note="Registered accounts" />
+        <StatCard index={1} icon={<UserCog className="size-6" />} label="Total operators" value={stats.totalOperators} note="Ready to take work" />
+        <StatCard index={2} icon={<ClipboardList className="size-6" />} label="Total requests" value={stats.totalRequests} note="All collection requests" />
+        <StatCard index={3} icon={<Hourglass className="size-6" />} label="Pending requests" value={stats.toApprove} note="Waiting for approval" />
+        <StatCard index={4} icon={<CalendarCheck className="size-6" />} label="Scheduled pickups" value={stats.byStatus.SCHEDULED ?? 0} note="Date and time confirmed" />
+        <StatCard index={5} icon={<CheckCheck className="size-6" />} label="Completed requests" value={stats.byStatus.COMPLETED ?? 0} note="Collected and recycled" />
+        <StatCard index={6} icon={<Scale className="size-6" />} label="Total waste collected" value={round(stats.totalCollectedKg)} decimals={1} suffix=" kg" note={`${categories.length} categories`} />
+        <StatCard index={7} icon={<Recycle className="size-6" />} label="Total recycled waste" value={round(stats.recyclableKg)} decimals={1} suffix=" kg" note={`${round(stats.nonRecyclableKg)} kg not recyclable`} />
+        <StatCard index={8} icon={<CircleDollarSign className="size-6" />} label="Total revenue" value={stats.totalRevenue} prefix="BDT " note={`BDT ${stats.awaitingPaymentAmount} still to be paid`} />
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <RevenueChart data={revenue} />
         <StatusChart byStatus={stats.byStatus} total={stats.totalRequests} />
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <MonthlyBars data={monthly} requestsLabel="Requests" text="Collected kg and new requests, last 6 months" />
         <RecyclingChart recyclableKg={stats.recyclableKg} nonRecyclableKg={stats.nonRecyclableKg} />
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <CategoryChart data={categories} />
         <CategoryChart data={byArea} title="Waste by area" text="Collected kg per service area" />
         <CenterChart data={byCenter} />

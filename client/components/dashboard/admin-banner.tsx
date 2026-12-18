@@ -26,7 +26,7 @@ export function AdminBanner({ counts }: { counts: Counts }) {
         {counts.toApprove > 0 ? `${counts.toApprove} ${counts.toApprove === 1 ? "request needs" : "requests need"} your approval` : "Everything is approved. Nice work!"}
       </m.h1>
 
-      <div className="mt-6 grid gap-4 sm:grid-cols-3">
+      <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
         {items.map((item, index) => (
           <m.div key={item.label} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 + index * 0.1 }} whileHover={{ y: -6 }}>
             <Link href={item.href} className="group flex items-center gap-4 rounded-2xl bg-white/10 p-4 ring-1 ring-white/10 transition-colors hover:bg-white/15">

@@ -33,7 +33,7 @@ export default async function AboutPage() {
 
       {/* mission and the two real numbers */}
       <section className="py-16 lg:py-24">
-        <Container className="grid items-center gap-12 lg:grid-cols-2">
+        <Container className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
           <Reveal>
             <SectionLabel align="left">Our Mission</SectionLabel>
             <h2 className="mt-4 font-heading text-3xl font-semibold sm:text-4xl">Less waste, more recycling</h2>
@@ -45,7 +45,7 @@ export default async function AboutPage() {
             </p>
           </Reveal>
 
-          <Stagger onScroll className="grid gap-4 sm:grid-cols-2">
+          <Stagger onScroll className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {[
               { value: categories.length, label: "Waste categories" },
               { value: areas.length, label: "Service areas" },
@@ -65,7 +65,7 @@ export default async function AboutPage() {
       <section className="bg-secondary/50 py-16 lg:py-24">
         <Container>
           <SectionHeading label="Our Values" title="What we believe in" text="Three simple ideas guide everything we build." />
-          <Stagger onScroll className="grid gap-6 md:grid-cols-3">
+          <Stagger onScroll className="grid grid-cols-1 gap-6 md:grid-cols-3">
             {values.map((value) => (
               <StaggerItem key={value.title} className="h-full">
                 <Card className="group h-full text-center transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lg">
@@ -87,7 +87,7 @@ export default async function AboutPage() {
       <section className="py-16 lg:py-24">
         <Container>
           <SectionHeading label="Who Is Here" title="Three roles, one team" text="Each person has their own dashboard and sees only what they need." />
-          <Stagger onScroll className="grid gap-6 md:grid-cols-3">
+          <Stagger onScroll className="grid grid-cols-1 gap-6 md:grid-cols-3">
             {roles.map((role) => (
               <StaggerItem key={role.title} className="h-full">
                 <div className="h-full rounded-2xl bg-card p-6 ring-1 ring-foreground/10 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lg hover:ring-2 hover:ring-primary">

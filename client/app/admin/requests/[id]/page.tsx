@@ -37,7 +37,7 @@ export default async function AdminRequestPage({ params }: { params: Promise<{ i
 
       {request.rejectionReason && <p className="rounded-xl bg-red-50 p-4 text-sm text-red-800"><strong>Rejected.</strong> Reason: {request.rejectionReason}</p>}
 
-      <div className="grid gap-6 lg:grid-cols-5">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-5">
         <div className="space-y-6 lg:col-span-2">
           <Reveal immediate delay={0.1} className={card}>
             <h2 className="mb-4 font-heading text-lg font-semibold">What you can do</h2>

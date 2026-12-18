@@ -4,6 +4,7 @@ import { useState } from "react"
 import { Ban, CalendarCheck, CheckCheck, ImageUp, Truck } from "lucide-react"
 import { FormError } from "@/components/auth/form-error"
 import { RecyclingForm } from "@/components/operator/recycling-form"
+import { SelectBox } from "@/components/ui/select-box"
 import { Button } from "@/components/ui/button"
 import { operatorCall } from "@/lib/actions"
 import type { Center, PickupRequest } from "@/lib/api"
@@ -84,7 +85,7 @@ export function OperatorActions({ request, centers }: { request: PickupRequest; 
         <p className="text-sm text-muted-foreground">The customer asked for {request.preferredDate} · {request.preferredSlot}. Confirm the pickup time.</p>
         <label className={label}>Pickup date<input name="date" type="date" defaultValue={request.preferredDate.slice(0, 10)} className={box} /></label>
         <label className={label}>Time slot
-          <select name="slot" defaultValue={request.preferredSlot} className={box}>{SLOTS.map((slot) => <option key={slot} value={slot}>{slot}</option>)}</select>
+          <SelectBox name="slot" defaultValue={request.preferredSlot} options={SLOTS.map((slot) => ({ value: slot, label: slot }))} />
         </label>
         <FormError message={error} />
         <Button type="submit" disabled={loading} className={`h-11 px-5 ${primaryButtonStyle}`}><CalendarCheck /> {loading ? "Saving..." : "Confirm pickup"}</Button>

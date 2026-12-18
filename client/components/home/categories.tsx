@@ -37,7 +37,7 @@ export function Categories({ categories }: { categories: Category[] }) {
             Waste categories will appear here soon.
           </p>
         ) : (
-          <Stagger onScroll className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <Stagger onScroll className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {categories.slice(0, 8).map((category) => (
               <StaggerItem key={category.id} className="h-full">
                 <CategoryCard category={category} />

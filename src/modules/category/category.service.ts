@@ -5,11 +5,11 @@ import { AppError } from "../../utils/appError.ts";
 import { positive, text } from "../../utils/validate.ts";
 
 export const getAllCategories = () => categoryStore.all();
-export const getActiveCategories = () => categoryStore.all().filter((c) => c.isActive);
+export const getActiveCategories = () => categoryStore.all({ isActive: true });
 export const getCategory = (id: number) => categoryStore.find(id);
 
-export const getActiveCategory = (id: number) => {
-  const category = categoryStore.find(id);
+export const getActiveCategory = async (id: number) => {
+  const category = await categoryStore.find(id);
   if (!category.isActive) throw new AppError(404, "Category not found");
   return category;
 };
@@ -23,32 +23,33 @@ const clean = (body: any) => ({
   isActive: body.isActive !== false,
 });
 
-const checkName = (name: string, id?: number) => {
-  const taken = categoryStore.all().some((c) => c.id !== id && c.name.toLowerCase() === name.toLowerCase());
+const checkName = async (name: string, id?: number) => {
+  const taken = (await categoryStore.all()).some((c) => c.id !== id && c.name.toLowerCase() === name.toLowerCase());
   if (taken) throw new AppError(409, "Category name already exists");
 };
 
-export const createCategory = (body: any) => {
+export const createCategory = async (body: any) => {
   const data = clean(body);
-  checkName(data.name);
+  await checkName(data.name);
   return categoryStore.create(data);
 };
 
-export const updateCategory = (id: number, body: any) => {
-  const category = categoryStore.find(id);
+export const updateCategory = async (id: number, body: any) => {
+  const category = await categoryStore.find(id);
   const data = clean({ ...category, ...body });
-  checkName(data.name, id);
-  return Object.assign(category, data);
+  await checkName(data.name, id);
+  return categoryStore.save(Object.assign(category, data));
 };
 
 // Used categories are only deactivated, so old requests stay correct
-export const deleteCategory = (id: number) => {
-  const category = categoryStore.find(id);
-  const used = requestStore.all().some((r) => r.items.some((i) => i.categoryId === id));
+export const deleteCategory = async (id: number) => {
+  const category = await categoryStore.find(id);
+  const used = (await requestStore.all({ "items.categoryId": id })).length > 0;
   if (used) {
     category.isActive = false;
+    await categoryStore.save(category);
     return "Category is in use, so it was deactivated";
   }
-  categoryStore.remove(id);
+  await categoryStore.remove(id);
   return "Category deleted";
 };

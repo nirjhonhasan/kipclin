@@ -22,22 +22,22 @@ const summary = (requests: PickupRequest[]) => ({
   wasteByCategory: groupSum(itemsOf(requests), (i) => i.categoryName, weight),
 });
 
-export const customerStats = () => {
-  const mine = requestStore.all().filter((r) => r.customerId === CUSTOMER_ID);
-  const paid = paymentStore.all().filter((p) => p.customerId === CUSTOMER_ID && p.status === "PAID");
+export const customerStats = async () => {
+  const mine = await requestStore.all({ customerId: CUSTOMER_ID });
+  const paid = await paymentStore.all({ customerId: CUSTOMER_ID, status: "PAID" });
   return { ...summary(mine), totalPaid: sum(paid, (p) => p.amount), recentRequests: mine.slice(-5).reverse() };
 };
 
-export const operatorStats = () => summary(requestStore.all().filter((r) => r.operatorId === OPERATOR_ID));
+export const operatorStats = async () => summary(await requestStore.all({ operatorId: OPERATOR_ID }));
 
-export const adminStats = () => {
-  const requests = requestStore.all();
+export const adminStats = async () => {
+  const requests = await requestStore.all();
   const items = itemsOf(requests);
-  const paid = paymentStore.all().filter((p) => p.status === "PAID");
+  const paid = await paymentStore.all({ status: "PAID" });
   return {
     ...summary(requests),
-    totalCustomers: userStore.all().filter((u) => u.role === "CUSTOMER").length,
-    totalOperators: userStore.all().filter((u) => u.role === "OPERATOR").length,
+    totalCustomers: (await userStore.all({ role: "CUSTOMER" })).length,
+    totalOperators: (await userStore.all({ role: "OPERATOR" })).length,
     recyclableKg: sum(items, (i) => i.recyclableWeight ?? 0),
     nonRecyclableKg: sum(items, (i) => i.nonRecyclableWeight ?? 0),
     totalRevenue: sum(paid, (p) => p.amount),

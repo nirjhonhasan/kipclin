@@ -12,4 +12,4 @@ export type Payment = {
   paidAt?: string;
 };
 
-export const paymentStore = createStore<Payment>("Payment", []);
+export const paymentStore = createStore<Payment>("Payment", "payments");

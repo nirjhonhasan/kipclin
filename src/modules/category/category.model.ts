@@ -11,7 +11,4 @@ export type Category = {
   isActive: boolean;
 };
 
-export const categoryStore = createStore<Category>("Category", [
-  { id: 1, name: "Plastic", description: "Plastic items", image: "plastic.jpg", acceptedExamples: ["Bottles"], pricePerKg: 20, isActive: true },
-  { id: 2, name: "Paper", description: "Paper items", image: "paper.jpg", acceptedExamples: ["Newspapers"], pricePerKg: 15, isActive: true },
-]);
+export const categoryStore = createStore<Category>("Category", "categories");

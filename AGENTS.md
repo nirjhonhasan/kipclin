@@ -28,16 +28,18 @@ Instructions for AI coding agents working on this project.
 
 ## Stack
 
-TypeScript, Express 5, MongoDB with Mongoose, Better Auth, Next.js (App Router), Tailwind CSS, ShadCN UI, SSLCommerz, Google Gemini, Cloudinary.
+TypeScript, Express 5, MongoDB (official `mongodb` driver), Better Auth, Next.js (App Router), Tailwind CSS, ShadCN UI, SSLCommerz, Google Gemini, Cloudinary.
 
 ## Current state
 
-- Backend: the APIs of [docs/05-api-design.md](docs/05-api-design.md) exist in `src/modules/<name>/`, connected in `src/routes/index.ts`. Data is sample data in memory and resets on restart.
-- No login or role checks yet: fixed sample users stand in, and the server listens on `localhost` only. Add authentication before any deployment.
+- Backend: the APIs of [docs/05-api-design.md](docs/05-api-design.md) exist in `src/modules/<name>/`, connected in `src/routes/index.ts`. Data is saved in MongoDB Atlas (database `kipclin`, collections: users, categories, areas, recyclingCenters, requests, payments, notifications, counters). `src/utils/store.ts` wraps a collection with numeric ids; `src/db.ts` connects and creates indexes; `src/config.ts` reads `.env`.
+- No login or role checks yet: fixed user ids 1 (customer), 2 (operator) and 3 (admin) stand in (those users must exist in the `users` collection), and the server listens on `localhost` only. Add authentication before any deployment.
 - Placeholders that answer 501: payment (`pay` and SSLCommerz callbacks), `/uploads`, `/ai/chat`.
 - Operator create, update and delete belong to the future Next.js app.
 - `package.json` and `tsconfig.json` are in the project root.
-- Not started: database, authentication, payment, uploads, AI, pagination for lists other than requests, frontend (a separate project folder).
+- Secrets are in `.env` in the project root (`DB_USERNAME`, `DB_PASSWORD`, optional `DB_NAME`); it is not committed.
+- There is no sample data. Collections stay empty until data is added through the APIs.
+- Not started: authentication, payment, uploads, AI, createdAt and updatedAt fields, pagination for lists other than requests, frontend (a separate project folder).
 
 Keep this section up to date after each step.
 

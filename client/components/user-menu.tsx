@@ -2,14 +2,15 @@
 
 import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
-import { ChevronDown, LayoutDashboard } from "lucide-react"
+import { AnimatePresence, m } from "motion/react"
+import { ChevronDown, User } from "lucide-react"
 import { LogoutButton } from "@/components/logout-button"
-import { dashboardPath } from "@/lib/nav"
+import { profilePath } from "@/lib/nav"
 import { cn } from "@/lib/utils"
 
-type Props = { user: { name: string; role?: string } }
+type Props = { user: { name: string; email: string; role?: string } }
 
-// The round avatar in the navbar. Click it to open a small menu (desktop only).
+// The avatar and name in the navbar. Click it to open a small menu with Profile and Logout.
 export function UserMenu({ user }: Props) {
   const [open, setOpen] = useState(false)
   const box = useRef<HTMLDivElement>(null)
@@ -41,36 +42,43 @@ export function UserMenu({ user }: Props) {
         aria-expanded={open}
         aria-haspopup="menu"
         aria-label="Open account menu"
-        className="flex h-11 items-center gap-1 rounded-full pr-2 pl-1 transition-colors hover:bg-secondary"
+        className="flex h-11 items-center gap-2 rounded-full pr-2 pl-1 transition-colors hover:bg-secondary"
       >
         <span className="grid size-9 place-items-center rounded-full bg-primary font-semibold text-primary-foreground">
           {firstLetter}
         </span>
+        <span className="hidden max-w-28 truncate font-medium xl:block">{user.name}</span>
         <ChevronDown className={cn("size-4 transition-transform duration-200", open && "rotate-180")} />
       </button>
 
-      {/* The menu slides in and fades in. "inert" blocks the keyboard while it is hidden. */}
-      <div
-        inert={!open}
-        className={cn(
-          "absolute right-0 mt-2 w-56 origin-top-right rounded-xl border border-border bg-card p-2 shadow-md transition duration-200",
-          open ? "translate-y-0 opacity-100" : "pointer-events-none -translate-y-1 opacity-0"
+      {/* The menu grows out of the avatar. AnimatePresence lets it animate when it closes too. */}
+      <AnimatePresence>
+        {open && (
+          <m.div
+            initial={{ opacity: 0, scale: 0.95, y: -6 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.95, y: -6 }}
+            transition={{ duration: 0.15, ease: "easeOut" }}
+            style={{ transformOrigin: "top right" }}
+            className="absolute right-0 mt-2 w-60 rounded-xl border border-border bg-card p-2 shadow-md"
+          >
+            <div className="px-4 py-2">
+              <p className="truncate font-medium">{user.name}</p>
+              <p className="truncate text-sm text-muted-foreground">{user.email}</p>
+              <p className="mt-1 inline-block rounded-full bg-secondary px-2 py-0.5 text-xs font-medium text-deep">{roleName}</p>
+            </div>
+            <Link
+              href={profilePath(user.role)}
+              onClick={() => setOpen(false)}
+              className="flex h-11 items-center gap-2 rounded-lg px-4 font-medium transition-colors hover:bg-secondary"
+            >
+              <User className="size-4" />
+              Profile
+            </Link>
+            <LogoutButton />
+          </m.div>
         )}
-      >
-        <div className="px-4 py-2">
-          <p className="truncate font-medium">{user.name}</p>
-          <p className="text-sm text-muted-foreground">{roleName}</p>
-        </div>
-        <Link
-          href={dashboardPath(user.role)}
-          onClick={() => setOpen(false)}
-          className="flex h-11 items-center gap-2 rounded-lg px-4 font-medium transition-colors hover:bg-secondary"
-        >
-          <LayoutDashboard className="size-4" />
-          Dashboard
-        </Link>
-        <LogoutButton />
-      </div>
+      </AnimatePresence>
     </div>
   )
 }

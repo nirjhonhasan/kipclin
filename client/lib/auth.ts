@@ -31,6 +31,11 @@ export const auth = betterAuth({
                 defaultValue: "CUSTOMER",
                 type: "string",
                 input: false
+            },
+            // The sign up form asks for it. Google users do not have one yet.
+            phone: {
+                type: "string",
+                required: false
             }
         }
     }

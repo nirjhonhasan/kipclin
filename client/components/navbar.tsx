@@ -2,6 +2,7 @@
 
 import { useState } from "react"
 import Link from "next/link"
+import { AnimatePresence, m } from "motion/react"
 import { Menu, X } from "lucide-react"
 import { Container } from "@/components/container"
 import { Logo } from "@/components/logo"
@@ -10,7 +11,7 @@ import { NavLink } from "@/components/nav-link"
 import { UserMenu } from "@/components/user-menu"
 import { buttonVariants } from "@/components/ui/button"
 import { useSession } from "@/lib/auth-client"
-import { navLinks } from "@/lib/nav"
+import { dashboardPath, navLinks } from "@/lib/nav"
 import { cn } from "@/lib/utils"
 
 // The top bar of the public pages. It changes when the user logs in.
@@ -19,6 +20,8 @@ export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false) // is the mobile menu open?
 
   const user = session?.user ?? null
+  // Logged in users also get a Dashboard link (it goes to the dashboard of their role)
+  const links = user ? [...navLinks, { label: "Dashboard", href: dashboardPath(user.role) }] : navLinks
   // The "Request pickup" button is for visitors and customers only
   const showRequestButton = !user || user.role === "CUSTOMER"
 
@@ -32,13 +35,19 @@ export function Navbar() {
   )
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-background">
+    // The navbar drops in from the top when the page opens
+    <m.header
+      initial={{ y: -24, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.4, ease: "easeOut" }}
+      className="sticky top-0 z-50 border-b border-border bg-background"
+    >
       <Container className="flex h-16 items-center justify-between">
         <Logo />
 
         {/* Links in the middle (large screens) */}
         <nav className="hidden items-center gap-1 lg:flex">
-          {navLinks.map((link) => (
+          {links.map((link) => (
             <NavLink key={link.href} href={link.href}>
               {link.label}
             </NavLink>
@@ -56,11 +65,11 @@ export function Navbar() {
             </>
           ) : (
             <>
-              <Link href="/login" className={cn(buttonVariants({ variant: "ghost" }), "h-11 px-4 text-base")}>
+              <Link href="/signin" className={cn(buttonVariants({ variant: "ghost" }), "h-11 px-4 text-base")}>
                 Login
               </Link>
               <Link
-                href="/register"
+                href="/signup"
                 className={cn(
                   buttonVariants({ variant: "outline" }),
                   "h-11 border-deep px-4 text-base text-deep transition-transform hover:-translate-y-0.5"
@@ -73,7 +82,7 @@ export function Navbar() {
           )}
         </div>
 
-        {/* Menu button (small screens) */}
+        {/* Menu button (small screens). The icon turns when it changes. */}
         <button
           type="button"
           onClick={() => setMenuOpen(!menuOpen)}
@@ -81,16 +90,23 @@ export function Navbar() {
           aria-expanded={menuOpen}
           className="grid size-11 place-items-center rounded-lg transition-colors hover:bg-secondary lg:hidden"
         >
-          {menuOpen ? <X className="size-6" /> : <Menu className="size-6" />}
+          <AnimatePresence mode="wait" initial={false}>
+            <m.span
+              key={menuOpen ? "close" : "open"}
+              initial={{ rotate: -90, opacity: 0 }}
+              animate={{ rotate: 0, opacity: 1 }}
+              exit={{ rotate: 90, opacity: 0 }}
+              transition={{ duration: 0.15 }}
+            >
+              {menuOpen ? <X className="size-6" /> : <Menu className="size-6" />}
+            </m.span>
+          </AnimatePresence>
         </button>
       </Container>
 
-      <MobileMenu
-        open={menuOpen}
-        onClose={() => setMenuOpen(false)}
-        user={user}
-        showRequestButton={showRequestButton}
-      />
-    </header>
+      <AnimatePresence>
+        {menuOpen && <MobileMenu onClose={() => setMenuOpen(false)} links={links} user={user} showRequestButton={showRequestButton} />}
+      </AnimatePresence>
+    </m.header>
   )
 }

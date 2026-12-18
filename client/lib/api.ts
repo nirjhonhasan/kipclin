@@ -1,6 +1,6 @@
 // Gets data from our Express API (api/ folder). Used inside server components.
 // If the API is off or fails, we return an empty list, so the page still opens.
-const API_URL = process.env.API_URL ?? "http://localhost:8000/api/v1"
+export const API_URL = process.env.API_URL ?? "http://localhost:8000/api/v1"
 
 export type Category = {
   id: number
@@ -35,4 +35,126 @@ export async function getCategory(id: string): Promise<Category | null> {
   } catch {
     return null
   }
+}
+
+// ---------- Customer dashboard ----------
+// Note: the API has no login check yet, so it answers for the sample customer (id 1).
+
+export type RequestItem = { categoryName: string; estimatedWeight: number; actualWeight?: number }
+
+export type PickupRequest = {
+  id: number
+  requestNumber: string
+  customerName?: string
+  areaId?: number
+  address: string
+  preferredDate: string
+  preferredSlot: string
+  scheduledDate?: string
+  scheduledSlot?: string
+  items: RequestItem[]
+  estimatedFee: number
+  finalFee?: number
+  status: string
+  paymentStatus: string
+  createdAt: string
+}
+
+export type CustomerStats = {
+  totalRequests: number
+  activeRequests: number
+  byStatus: Record<string, number>
+  totalCollectedKg: number
+  wasteByCategory: Record<string, number>
+  recyclableKg: number
+  nonRecyclableKg: number
+  totalPaid: number
+  amountDue: number
+  monthlyRequests: Record<string, number>
+  monthlySpent: Record<string, number>
+  monthlyCollectedKg: Record<string, number>
+}
+
+export type AppNotification = { id: number; title: string; message: string; isRead: boolean }
+
+async function getData<T>(path: string): Promise<T | null> {
+  try {
+    const response = await fetch(API_URL + path, { cache: "no-store" })
+    const json = await response.json()
+    return json.success ? json.data : null
+  } catch {
+    return null
+  }
+}
+
+export const getCustomerStats = () => getData<CustomerStats>("/customer/stats")
+
+export async function getCustomerRequests(): Promise<PickupRequest[]> {
+  const data = await getData<{ items: PickupRequest[] }>("/customer/requests?limit=100")
+  return data?.items ?? []
+}
+
+export async function getNotifications(): Promise<AppNotification[]> {
+  return (await getData<AppNotification[]>("/notifications")) ?? []
+}
+
+// ---------- Operator dashboard ----------
+// Note: the API answers for the sample operator (id 2) until JWT is added.
+
+export type OperatorStats = {
+  totalRequests: number
+  byStatus: Record<string, number>
+  totalCollectedKg: number
+  wasteByCategory: Record<string, number>
+  toSchedule: number
+  toCollect: number
+  toProcess: number
+  completed: number
+  recyclableKg: number
+  nonRecyclableKg: number
+  recyclingByCategory: Record<string, { recyclable: number; nonRecyclable: number }>
+  monthlyCollectedKg: Record<string, number>
+  monthlyAssigned: Record<string, number>
+  processedKgByCenter: Record<string, number>
+}
+
+export type Center = { id: number; name: string }
+
+export const getOperatorStats = () => getData<OperatorStats>("/operator/stats")
+export const getCenters = async () => (await getData<Center[]>("/operator/recycling-centers")) ?? []
+
+export async function getOperatorRequests(): Promise<PickupRequest[]> {
+  const data = await getData<{ items: PickupRequest[] }>("/operator/requests?limit=100")
+  return data?.items ?? []
+}
+
+// ---------- Admin dashboard ----------
+// Note: the API has no login check yet, so it answers as the admin for everyone.
+
+export type AdminStats = {
+  totalRequests: number
+  byStatus: Record<string, number>
+  totalCollectedKg: number
+  wasteByCategory: Record<string, number>
+  totalCustomers: number
+  totalOperators: number
+  activeOperators: number
+  toApprove: number
+  awaitingPaymentCount: number
+  awaitingPaymentAmount: number
+  recyclableKg: number
+  nonRecyclableKg: number
+  totalRevenue: number
+  monthlyRequests: Record<string, number>
+  monthlyCollectedKg: Record<string, number>
+  monthlyRevenue: Record<string, number>
+  collectedKgByArea: Record<string, number>
+  processedKgByCenter: Record<string, number>
+}
+
+export const getAdminStats = () => getData<AdminStats>("/admin/stats")
+
+export async function getRequestsToApprove(): Promise<PickupRequest[]> {
+  const data = await getData<{ items: PickupRequest[] }>("/admin/requests?status=REQUESTED&sort=oldest&limit=6")
+  return data?.items ?? []
 }

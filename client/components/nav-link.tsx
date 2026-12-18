@@ -7,36 +7,34 @@ import { cn } from "@/lib/utils"
 
 type Props = {
   href: string
-  onClick?: () => void
-  className?: string
-  pillId?: string // each menu needs its own id, so the two pills do not mix
+  hovered: boolean // is the mouse (or keyboard) on this link?
+  onHover: () => void
   children: React.ReactNode
 }
 
-// A navbar link. The lime pill behind the active page glides to the new link when you change page.
-export function NavLink({ href, onClick, className, pillId = "nav-pill", children }: Props) {
+const glide = { type: "spring", stiffness: 500, damping: 35 } as const
+
+// A navbar link with two animated marks (they move from link to link, because of layoutId):
+// 1. a soft lime pill that follows your mouse
+// 2. a lime line under the page you are on
+export function NavLink({ href, hovered, onHover, children }: Props) {
   const pathname = usePathname()
   const isActive = href === "/" ? pathname === "/" : pathname.startsWith(href)
 
   return (
     <Link
       href={href}
-      onClick={onClick}
+      onMouseEnter={onHover}
+      onFocus={onHover}
       aria-current={isActive ? "page" : undefined}
       className={cn(
-        "relative isolate flex h-11 items-center rounded-lg px-4 font-medium transition-colors hover:text-deep",
-        isActive ? "text-deep" : "text-foreground",
-        className
+        "relative isolate flex h-11 items-center rounded-lg px-4 font-medium transition-colors",
+        isActive ? "text-deep" : "text-foreground hover:text-deep"
       )}
     >
-      {isActive && (
-        <m.span
-          layoutId={pillId}
-          className="absolute inset-0 -z-10 rounded-lg bg-secondary"
-          transition={{ type: "spring", stiffness: 400, damping: 32 }}
-        />
-      )}
+      {hovered && <m.span layoutId="nav-hover" transition={glide} className="absolute inset-0 -z-10 rounded-lg bg-secondary" />}
       {children}
+      {isActive && <m.span layoutId="nav-active" transition={glide} className="absolute inset-x-4 bottom-1 h-[3px] rounded-full bg-primary" />}
     </Link>
   )
 }

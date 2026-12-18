@@ -42,9 +42,9 @@ export function UserMenu({ user }: Props) {
         aria-expanded={open}
         aria-haspopup="menu"
         aria-label="Open account menu"
-        className="flex h-11 items-center gap-2 rounded-full pr-2 pl-1 transition-colors hover:bg-secondary"
+        className="group flex h-11 items-center gap-2 rounded-full pr-2 pl-1 transition-colors hover:bg-secondary"
       >
-        <span className="grid size-9 place-items-center rounded-full bg-primary font-semibold text-primary-foreground">
+        <span className="grid size-9 place-items-center rounded-full bg-primary font-semibold text-primary-foreground transition-shadow group-hover:ring-4 group-hover:ring-primary/30">
           {firstLetter}
         </span>
         <span className="hidden max-w-28 truncate font-medium xl:block">{user.name}</span>
@@ -70,9 +70,9 @@ export function UserMenu({ user }: Props) {
             <Link
               href={profilePath(user.role)}
               onClick={() => setOpen(false)}
-              className="flex h-11 items-center gap-2 rounded-lg px-4 font-medium transition-colors hover:bg-secondary"
+              className="group flex h-11 items-center gap-2 rounded-lg px-4 font-medium transition-colors hover:bg-secondary"
             >
-              <User className="size-4" />
+              <User className="size-4 transition-transform group-hover:translate-x-1" />
               Profile
             </Link>
             <LogoutButton />

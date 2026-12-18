@@ -11,26 +11,29 @@ import { Stagger, StaggerItem } from "@/components/stagger"
 import { signIn } from "@/lib/auth-client"
 import { dashboardPath } from "@/lib/nav"
 
+type Errors = { email?: string; password?: string; form?: string }
+
 export function SignInForm() {
   const router = useRouter()
-  const [email, setEmail] = useState("")
-  const [password, setPassword] = useState("")
-  const [errors, setErrors] = useState<{ email?: string; password?: string; form?: string }>({})
+  const [errors, setErrors] = useState<Errors>({})
   const [loading, setLoading] = useState(false)
 
-  async function handleSubmit(event: React.FormEvent) {
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
 
-    // 1. check the fields
-    const newErrors: typeof errors = {}
-    if (!email.trim()) newErrors.email = "Enter your email address."
-    if (!password) newErrors.password = "Enter your password."
+    // 1. read the form: { email: "...", password: "..." }
+    const data = Object.fromEntries(new FormData(event.currentTarget).entries()) as { email: string; password: string }
+
+    // 2. check the fields
+    const newErrors: Errors = {}
+    if (!data.email.trim()) newErrors.email = "Enter your email address."
+    if (!data.password) newErrors.password = "Enter your password."
     setErrors(newErrors)
     if (Object.keys(newErrors).length > 0) return
 
-    // 2. ask Better Auth to log in
+    // 3. ask Better Auth to log in
     setLoading(true)
-    const { data, error } = await signIn.email({ email: email.trim(), password })
+    const { data: result, error } = await signIn.email({ email: data.email.trim(), password: data.password })
     setLoading(false)
 
     if (error) {
@@ -38,8 +41,8 @@ export function SignInForm() {
       return
     }
 
-    // 3. go to the dashboard of this user's role
-    router.push(dashboardPath(data.user.role))
+    // 4. go to the dashboard of this user's role
+    router.push(dashboardPath(result.user.role))
     router.refresh()
   }
 
@@ -52,8 +55,8 @@ export function SignInForm() {
       </StaggerItem>
 
       <form onSubmit={handleSubmit} noValidate className="mt-6 flex flex-col gap-4">
-        <FormField id="email" label="Email" type="email" value={email} onChange={setEmail} error={errors.email} autoComplete="email" placeholder="you@example.com" />
-        <FormField id="password" label="Password" type="password" value={password} onChange={setPassword} error={errors.password} autoComplete="current-password" />
+        <FormField name="email" label="Email" type="email" error={errors.email} autoComplete="email" placeholder="you@example.com" />
+        <FormField name="password" label="Password" type="password" error={errors.password} autoComplete="current-password" />
         <FormError message={errors.form} />
         <StaggerItem>
           <SubmitButton loading={loading} loadingText="Logging in...">

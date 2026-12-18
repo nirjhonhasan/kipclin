@@ -1,13 +1,14 @@
 "use client"
 
 import Link from "next/link"
+import { usePathname } from "next/navigation"
 import { m } from "motion/react"
 import { User } from "lucide-react"
 import { LogoutButton } from "@/components/logout-button"
-import { NavLink } from "@/components/nav-link"
 import { StaggerItem } from "@/components/stagger"
 import { buttonVariants } from "@/components/ui/button"
 import { profilePath } from "@/lib/nav"
+import { primaryButtonStyle } from "@/lib/styles"
 import { cn } from "@/lib/utils"
 
 type Props = {
@@ -24,6 +25,30 @@ const panel = {
   show: { opacity: 1, y: 0, transition: { duration: 0.2, staggerChildren: 0.05, delayChildren: 0.05 } },
 }
 
+// A link in the mobile menu. The pill behind the current page glides to the new page.
+function MobileNavLink({ href, onClick, children }: { href: string; onClick: () => void; children: React.ReactNode }) {
+  const pathname = usePathname()
+  const isActive = href === "/" ? pathname === "/" : pathname.startsWith(href)
+
+  return (
+    <Link
+      href={href}
+      onClick={onClick}
+      aria-current={isActive ? "page" : undefined}
+      className={cn("relative isolate flex h-11 items-center rounded-lg px-4 font-medium", isActive && "text-deep")}
+    >
+      {isActive && (
+        <m.span
+          layoutId="mobile-pill"
+          transition={{ type: "spring", stiffness: 500, damping: 35 }}
+          className="absolute inset-0 -z-10 rounded-lg bg-secondary"
+        />
+      )}
+      {children}
+    </Link>
+  )
+}
+
 export function MobileMenu({ onClose, links, user, showRequestButton }: Props) {
   return (
     <m.div
@@ -36,9 +61,9 @@ export function MobileMenu({ onClose, links, user, showRequestButton }: Props) {
       <nav className="flex flex-col gap-1">
         {links.map((link) => (
           <StaggerItem key={link.href}>
-            <NavLink href={link.href} onClick={onClose} pillId="mobile-pill">
+            <MobileNavLink href={link.href} onClick={onClose}>
               {link.label}
-            </NavLink>
+            </MobileNavLink>
           </StaggerItem>
         ))}
       </nav>
@@ -82,7 +107,7 @@ export function MobileMenu({ onClose, links, user, showRequestButton }: Props) {
 
         {showRequestButton && (
           <StaggerItem>
-            <Link href="/dashboard/request-pickup" onClick={onClose} className={cn(buttonVariants(), "h-11 w-full text-base")}>
+            <Link href="/dashboard/request-pickup" onClick={onClose} className={cn(buttonVariants(), primaryButtonStyle, "h-11 w-full text-base")}>
               Request pickup
             </Link>
           </StaggerItem>

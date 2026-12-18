@@ -12,12 +12,14 @@ import { UserMenu } from "@/components/user-menu"
 import { buttonVariants } from "@/components/ui/button"
 import { useSession } from "@/lib/auth-client"
 import { dashboardPath, navLinks } from "@/lib/nav"
+import { outlineButtonStyle, primaryButtonStyle } from "@/lib/styles"
 import { cn } from "@/lib/utils"
 
 // The top bar of the public pages. It changes when the user logs in.
 export function Navbar() {
   const { data: session, isPending } = useSession() // who is logged in?
   const [menuOpen, setMenuOpen] = useState(false) // is the mobile menu open?
+  const [hovered, setHovered] = useState<string | null>(null) // which link has the mouse on it?
 
   const user = session?.user ?? null
   // Logged in users also get a Dashboard link (it goes to the dashboard of their role)
@@ -28,7 +30,7 @@ export function Navbar() {
   const requestButton = (
     <Link
       href="/dashboard/request-pickup"
-      className={cn(buttonVariants(), "h-11 px-5 text-base transition-transform hover:-translate-y-0.5")}
+      className={cn(buttonVariants(), primaryButtonStyle, "h-11 px-5 text-base")}
     >
       Request pickup
     </Link>
@@ -46,9 +48,9 @@ export function Navbar() {
         <Logo />
 
         {/* Links in the middle (large screens) */}
-        <nav className="hidden items-center gap-1 lg:flex">
+        <nav className="hidden items-center gap-1 lg:flex" onMouseLeave={() => setHovered(null)} onBlur={() => setHovered(null)}>
           {links.map((link) => (
-            <NavLink key={link.href} href={link.href}>
+            <NavLink key={link.href} href={link.href} hovered={hovered === link.href} onHover={() => setHovered(link.href)}>
               {link.label}
             </NavLink>
           ))}
@@ -70,10 +72,7 @@ export function Navbar() {
               </Link>
               <Link
                 href="/signup"
-                className={cn(
-                  buttonVariants({ variant: "outline" }),
-                  "h-11 border-deep px-4 text-base text-deep transition-transform hover:-translate-y-0.5"
-                )}
+                className={cn(buttonVariants({ variant: "outline" }), outlineButtonStyle, "h-11 px-4 text-base")}
               >
                 Register
               </Link>

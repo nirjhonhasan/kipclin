@@ -20,11 +20,11 @@ export function LogoutButton({ className }: { className?: string }) {
       type="button"
       onClick={handleLogout}
       className={cn(
-        "flex h-11 w-full items-center gap-2 rounded-lg px-4 font-medium text-destructive transition-colors hover:bg-destructive/10",
+        "group flex h-11 w-full items-center gap-2 rounded-lg px-4 font-medium text-destructive transition-colors hover:bg-destructive/10",
         className
       )}
     >
-      <LogOut className="size-4" />
+      <LogOut className="size-4 transition-transform group-hover:translate-x-1" />
       Logout
     </button>
   )

@@ -1,3 +1,4 @@
+import { SafeImage } from "@/components/safe-image"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import { ArrowLeft, CalendarClock, MapPin, StickyNote, UserRound } from "lucide-react"
@@ -85,8 +86,7 @@ export default async function OperatorRequestPage({ params }: { params: Promise<
             </p>
             <p className="mt-2 text-sm text-muted-foreground">Payment status: <strong className="text-foreground">{request.paymentStatus}</strong></p>
             {request.proofImage && (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={request.proofImage} alt="Proof of collection" className="mt-4 max-h-60 rounded-xl object-cover" />
+              <SafeImage src={request.proofImage} alt="Proof of collection" width={480} height={240} className="mt-4 h-auto max-h-60 w-auto rounded-xl object-cover" />
             )}
           </Reveal>
         </div>

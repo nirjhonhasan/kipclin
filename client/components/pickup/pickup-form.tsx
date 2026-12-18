@@ -1,5 +1,6 @@
 "use client"
 
+import { MIN_WEIGHT } from "@/lib/rules"
 import { useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
@@ -46,6 +47,8 @@ export function PickupForm({ categories, areas }: { categories: Category[]; area
       const items = chosen(data)
       if (items.length === 0) found.items = "Choose at least one waste category."
       for (const item of items) if (!(item.weight > 0)) found[`weight-${item.category.id}`] = "Enter the weight in kg."
+      const total = items.reduce((sum, item) => sum + (item.weight > 0 ? item.weight : 0), 0)
+      if (items.length > 0 && Object.keys(found).length === 0 && total < MIN_WEIGHT) found.items = `We collect at least ${MIN_WEIGHT} kg in one request. You entered ${total} kg in total.`
     } else {
       if (!data.areaId) found.areaId = "Choose your area."
       if ((data.address ?? "").trim().length < 5) found.address = "Enter your full address."
@@ -124,7 +127,7 @@ export function PickupForm({ categories, areas }: { categories: Category[]; area
         {/* STEP 1: categories and weight */}
         <m.div {...panel(0)}>
           <h2 className="font-heading text-xl font-semibold">What waste do you have?</h2>
-          <p className="text-sm text-muted-foreground">Choose the categories and tell us the weight. This is only an estimate.</p>
+          <p className="text-sm text-muted-foreground">Choose the categories and tell us the weight. This is only an estimate. The total must be at least {MIN_WEIGHT} kg.</p>
           <div className="mt-5 grid items-start gap-3 sm:grid-cols-2">
             {categories.map((category) => {
               const on = selected.includes(category.id)

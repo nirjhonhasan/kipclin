@@ -2,13 +2,21 @@
 
 import { useState } from "react"
 import { m } from "motion/react"
-import { CalendarDays, Mail, Phone, ShieldCheck } from "lucide-react"
+import { CalendarDays, Leaf, Mail, Phone, ShieldCheck, Truck, UserRound } from "lucide-react"
 import { Container } from "@/components/container"
 import { Stagger, StaggerItem } from "@/components/stagger"
 import { AvatarUploader } from "@/components/profile/avatar-uploader"
+import { Depth, MouseBanner } from "@/components/profile/mouse-effects"
 import { PasswordForm } from "@/components/profile/password-form"
 import { ProfileForm } from "@/components/profile/profile-form"
 import { useSession } from "@/lib/auth-client"
+
+// the sentence under the title is different for each role
+const roleText: Record<string, string> = {
+  CUSTOMER: "Change your photo, name and phone number, and keep your password safe.",
+  OPERATOR: "Keep your details up to date so customers can reach you on pickup day.",
+  ADMIN: "Manage your admin account. Keep your photo, details and password up to date.",
+}
 
 export type ProfileUser = { name: string; email: string; image: string | null; phone: string; role: string; createdAt: string }
 
@@ -23,34 +31,51 @@ export function ProfileView({ initialUser }: { initialUser: ProfileUser }) {
     : initialUser
 
   const joined = new Date(user.createdAt).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })
+  const joinedShort = new Date(user.createdAt).toLocaleDateString("en-GB", { month: "short", year: "numeric" })
+  const roleName = user.role.charAt(0) + user.role.slice(1).toLowerCase()
+  const RoleIcon = user.role === "ADMIN" ? ShieldCheck : user.role === "OPERATOR" ? Truck : UserRound
   const days = Math.max(1, Math.ceil((now.getTime() - new Date(user.createdAt).getTime()) / 86400000))
 
   return (
     <main className="pb-16">
-      {/* top banner with soft moving shapes */}
-      <section className="relative isolate overflow-hidden bg-ink pt-12 pb-28 text-white">
-        <m.div
-          aria-hidden
-          className="absolute -top-20 -left-16 -z-10 size-72 rounded-full bg-primary/30 blur-3xl"
-          animate={{ x: [0, 40, 0], y: [0, 20, 0] }}
-          transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
-        />
-        <m.div
-          aria-hidden
-          className="absolute -right-10 -bottom-24 -z-10 size-80 rounded-full bg-highlight/20 blur-3xl"
-          animate={{ x: [0, -30, 0], y: [0, -20, 0] }}
-          transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
-        />
-        <Container>
+      {/* top banner: dots light up around the mouse, the chips float at different depths */}
+      <MouseBanner className="bg-ink pt-12 pb-28 text-white">
+        <Container className="flex flex-wrap items-center justify-between gap-8">
           <Stagger>
             <StaggerItem>
-              <p className="text-sm font-medium text-primary">My Account</p>
-              <h1 className="mt-1 font-heading text-3xl font-semibold sm:text-4xl">My Profile</h1>
-              <p className="mt-2 max-w-xl text-white/70">Change your photo, name and phone number, and keep your password safe.</p>
+              <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-sm font-medium text-primary ring-1 ring-white/15">
+                <RoleIcon className="size-4" />
+                {roleName} account
+              </p>
+            </StaggerItem>
+            <StaggerItem>
+              <h1 className="mt-4 font-heading text-4xl font-semibold sm:text-5xl">
+                Hello, <span className="text-primary">{user.name.split(" ")[0]}</span>
+              </h1>
+            </StaggerItem>
+            <StaggerItem>
+              <p className="mt-3 max-w-md text-white/70">{roleText[user.role] ?? roleText.CUSTOMER}</p>
             </StaggerItem>
           </Stagger>
+
+          {/* three small glass chips; each one floats and moves at its own depth */}
+          <div className="hidden gap-4 md:flex">
+            {[
+              { icon: RoleIcon, label: "Role", value: roleName, depth: 10, delay: 0 },
+              { icon: CalendarDays, label: "Member since", value: joinedShort, depth: 18, delay: 0.6 },
+              { icon: Leaf, label: "With us", value: `${days} ${days === 1 ? "day" : "days"}`, depth: 26, delay: 1.2 },
+            ].map((chip) => (
+              <Depth key={chip.label} strength={chip.depth}>
+                <m.div animate={{ y: [0, -8, 0] }} transition={{ duration: 4, repeat: Infinity, ease: "easeInOut", delay: chip.delay }} className="w-36 rounded-2xl bg-white/10 p-4 ring-1 ring-white/20 backdrop-blur-sm">
+                  <chip.icon className="size-5 text-primary" />
+                  <p className="mt-3 text-xs text-white/60">{chip.label}</p>
+                  <p className="font-heading font-semibold">{chip.value}</p>
+                </m.div>
+              </Depth>
+            ))}
+          </div>
         </Container>
-      </section>
+      </MouseBanner>
 
       <Container className="relative -mt-20 grid items-start gap-6 lg:grid-cols-3">
         {/* left: photo and facts */}
@@ -62,10 +87,10 @@ export function ProfileView({ initialUser }: { initialUser: ProfileUser }) {
         >
           <AvatarUploader name={user.name} image={user.image} />
           <h2 className="mt-4 font-heading text-xl font-semibold">{user.name}</h2>
-          <span className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-secondary px-3 py-1 text-sm font-medium text-deep">
-            <ShieldCheck className="size-4" />
-            {user.role.charAt(0) + user.role.slice(1).toLowerCase()}
-          </span>
+          <m.span whileHover={{ scale: 1.08 }} className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-secondary px-3 py-1 text-sm font-medium text-deep">
+            <RoleIcon className="size-4" />
+            {roleName}
+          </m.span>
 
           <ul className="mt-6 space-y-3 text-left text-sm">
             <Fact icon={Mail} label="Email" value={user.email} />
@@ -74,7 +99,7 @@ export function ProfileView({ initialUser }: { initialUser: ProfileUser }) {
           </ul>
 
           <p className="mt-6 rounded-xl bg-secondary/70 px-4 py-3 text-sm text-deep">
-            You have been with KipClin for <strong>{days}</strong> {days === 1 ? "day" : "days"}. Thank you for recycling!
+            You have been with KipClin for <strong>{days}</strong> {days === 1 ? "day" : "days"}. Thank you for keeping our city clean!
           </p>
         </m.aside>
 

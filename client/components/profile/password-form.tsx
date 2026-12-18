@@ -7,6 +7,7 @@ import { FormError } from "@/components/auth/form-error"
 import { FormField } from "@/components/auth/form-field"
 import { SubmitButton } from "@/components/auth/submit-button"
 import { SavedMessage } from "@/components/profile/saved-message"
+import { Spotlight } from "@/components/profile/mouse-effects"
 import { Stagger, StaggerItem } from "@/components/stagger"
 import { Button } from "@/components/ui/button"
 import { authClient } from "@/lib/auth-client"
@@ -64,7 +65,7 @@ export function PasswordForm() {
   }
 
   return (
-    <div className="rounded-3xl bg-card p-6 shadow-sm ring-1 ring-foreground/10 sm:p-8">
+    <Spotlight className="rounded-3xl bg-card p-6 shadow-sm ring-1 ring-foreground/10 sm:p-8">
       {/* the small row that is always visible */}
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3">
@@ -125,6 +126,6 @@ export function PasswordForm() {
           </m.div>
         )}
       </AnimatePresence>
-    </div>
+    </Spotlight>
   )
 }

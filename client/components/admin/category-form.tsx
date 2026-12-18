@@ -1,5 +1,6 @@
 "use client"
 
+import { MIN_PRICE } from "@/lib/rules"
 import { useRef, useState } from "react"
 import { ImageUp } from "lucide-react"
 import { FormError } from "@/components/auth/form-error"
@@ -42,7 +43,7 @@ export function CategoryForm({ category, onDone }: { category: Category | null; 
 
     const found: Errors = {}
     if (!data.name.trim()) found.name = "Enter the category name."
-    if (!(Number(data.pricePerKg) > 0)) found.pricePerKg = "Enter a price above 0."
+    if (!(Number(data.pricePerKg) >= MIN_PRICE)) found.pricePerKg = `The price must be at least BDT ${MIN_PRICE} per kg.`
     if (!data.description.trim()) found.description = "Write a short description."
     if (!data.image.trim()) found.image = "Add an image link or upload an image."
     setErrors(found)
@@ -68,7 +69,7 @@ export function CategoryForm({ category, onDone }: { category: Category | null; 
         <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
           <div className="grid gap-4 sm:grid-cols-2">
             <FormField name="name" label="Name" defaultValue={category?.name} error={errors.name} />
-            <FormField name="pricePerKg" label="Price per kg (BDT)" type="number" defaultValue={category ? String(category.pricePerKg) : ""} error={errors.pricePerKg} />
+            <FormField name="pricePerKg" label="Price per kg (BDT)" type="number" defaultValue={category ? String(category.pricePerKg) : ""} error={errors.pricePerKg} hint={`At least BDT ${MIN_PRICE} per kg, so a 5 kg request can be paid by card.`} />
           </div>
           <div className="flex flex-col gap-2">
             <Label htmlFor="description" className="text-base">Description</Label>

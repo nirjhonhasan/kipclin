@@ -18,3 +18,9 @@ export async function findOperator(id: string) {
 
 // Remove the login sessions of a user, so they must log in again
 export const endSessions = (userId: ObjectId) => db.collection("session").deleteMany({ userId: { $in: [userId, String(userId)] as never[] } })
+
+// Customers that an admin can turn into operators (not disabled accounts)
+export async function getCustomers() {
+  const users = await db.collection("user").find({ role: { $regex: "^customer$", $options: "i" }, banned: { $ne: true } }).sort({ createdAt: -1 }).toArray()
+  return users.map((user) => ({ id: String(user._id), name: String(user.name ?? ""), email: String(user.email ?? ""), phone: String(user.phone ?? ""), image: (user.image as string | undefined) ?? "" }))
+}

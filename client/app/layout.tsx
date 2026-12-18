@@ -1,4 +1,4 @@
-import type { Metadata } from "next"
+import type { Metadata, Viewport } from "next"
 import { Inter, Poppins, Geist_Mono } from "next/font/google"
 
 import "./globals.css"
@@ -14,7 +14,12 @@ const fontMono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono" })
 export const metadata: Metadata = {
   title: "KipClin | Smart Waste Collection & Recycling",
   description: "Request a waste pickup, pay online and track your recycling.",
+  applicationName: "KipClin",
+  openGraph: { title: "KipClin | Smart Waste Collection & Recycling", description: "Request a waste pickup, pay online and track your recycling.", siteName: "KipClin", type: "website" },
 }
+
+// the browser bar colour on phones
+export const viewport: Viewport = { themeColor: "#A3E635" }
 
 export default function RootLayout({
   children,

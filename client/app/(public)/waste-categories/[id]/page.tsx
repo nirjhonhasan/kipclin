@@ -1,3 +1,4 @@
+import { SafeImage } from "@/components/safe-image"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import { ArrowRight, Check, ChevronRight, Droplets, Layers, PackageCheck } from "lucide-react"
@@ -65,9 +66,8 @@ export default async function CategoryPage({ params }: { params: Promise<{ id: s
           </Stagger>
 
           <Reveal immediate delay={0.2} className="relative">
-            <div className="aspect-[4/3] overflow-hidden rounded-3xl bg-secondary shadow-xl ring-1 ring-foreground/10">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={category.image} alt={category.name} className="size-full object-cover" />
+            <div className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-secondary shadow-xl ring-1 ring-foreground/10">
+              <SafeImage src={category.image} alt={category.name} fill priority sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
             </div>
             <PriceBadge price={category.pricePerKg} />
           </Reveal>

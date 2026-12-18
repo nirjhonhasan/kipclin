@@ -117,6 +117,42 @@ export async function getCustomerRequests(): Promise<PickupRequest[]> {
   return data?.items ?? []
 }
 
+export type Payment = { id: number; requestId: number; requestNumber: string; transactionId: string; amount: number; method: string; status: "PENDING" | "PAID" | "FAILED" | "CANCELLED" | "DUPLICATE"; paidAt?: string }
+
+// The payments of the logged in customer
+export async function getMyPayments(): Promise<Payment[] | null> {
+  return getData<Payment[]>("/customer/payments")
+}
+
+// Starts a payment (no amount is sent, Express uses the saved fee) and returns what the checkout page needs.
+export async function createCheckout(id: string): Promise<{ clientSecret?: string; paid?: boolean; message?: string }> {
+  try {
+    const token = await getTokenFromServer()
+    const response = await fetch(`${API_URL}/customer/requests/${id}/pay`, { method: "POST", cache: "no-store", headers: { Authorization: `Bearer ${token}` } })
+    const json = await response.json()
+    return json.success ? json.data : { message: json.message }
+  } catch {
+    return { message: "We could not reach the server. Please try again." }
+  }
+}
+
+// The customer is back from Stripe. Express asks Stripe if the money arrived, and marks the payment.
+export async function verifyPayment(sessionId: string): Promise<{ payment: Payment | null; message?: string }> {
+  try {
+    const token = await getTokenFromServer()
+    const response = await fetch(`${API_URL}/customer/payments/verify`, {
+      method: "POST",
+      cache: "no-store",
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+      body: JSON.stringify({ sessionId }),
+    })
+    const json = await response.json()
+    return json.success ? { payment: json.data } : { payment: null, message: json.message }
+  } catch {
+    return { payment: null, message: "We could not reach the server." }
+  }
+}
+
 // One request of the customer. null when it does not exist or belongs to someone else.
 export const getMyRequest = (id: string) => getData<PickupRequest>(`/customer/requests/${id}`)
 

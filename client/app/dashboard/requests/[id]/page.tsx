@@ -2,6 +2,7 @@ import Link from "next/link"
 import { notFound } from "next/navigation"
 import { ArrowLeft, CalendarClock, MapPin, StickyNote } from "lucide-react"
 import { StatusBadge } from "@/components/dashboard/status-badge"
+import { PayButton } from "@/components/payments/pay-button"
 import { CancelRequest } from "@/components/requests/cancel-request"
 import { RecyclingSummary } from "@/components/requests/recycling-summary"
 import { RequestTimeline } from "@/components/requests/request-timeline"
@@ -39,6 +40,16 @@ export default async function RequestDetailsPage({ params }: { params: Promise<{
         <p className="rounded-xl bg-red-50 p-4 text-sm text-red-800">
           <strong>This request was rejected.</strong> Reason: {request.rejectionReason}
         </p>
+      )}
+
+      {request.status === "AWAITING_PAYMENT" && (
+        <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-highlight/20 p-5 ring-1 ring-highlight/40">
+          <div>
+            <p className="font-heading text-lg font-semibold">Your waste was collected. Please pay the final fee.</p>
+            <p className="text-sm text-muted-foreground">You pay safely by card with Stripe.</p>
+          </div>
+          <PayButton id={request.id} amount={formatMoney(total)} />
+        </div>
       )}
 
       <CancelRequest id={request.id} status={request.status} />

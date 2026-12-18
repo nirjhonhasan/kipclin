@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import { SafeImage } from "@/components/safe-image"
 import { m } from "motion/react"
 import { Pencil, Power, Recycle, Trash2 } from "lucide-react"
 import { FormError } from "@/components/auth/form-error"
@@ -29,8 +30,7 @@ export function CategoryCard({ category, index, onEdit, onNotice }: { category: 
     <m.li initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: index * 0.06 }} whileHover={{ y: -4 }} className={`flex flex-col overflow-hidden rounded-2xl bg-card ring-1 ring-foreground/10 transition-shadow hover:shadow-lg ${active ? "" : "opacity-75"}`}>
       <div className="relative aspect-[16/9] bg-secondary">
         {category.image ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={category.image} alt={category.name} className="size-full object-cover" />
+          <SafeImage src={category.image} alt={category.name} fill sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" className="object-cover" />
         ) : (
           <div className="grid size-full place-items-center text-deep"><Recycle className="size-10" /></div>
         )}

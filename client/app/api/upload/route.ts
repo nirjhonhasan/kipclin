@@ -23,7 +23,9 @@ export async function POST(request: Request) {
   const result = await response.json().catch(() => null)
 
   if (!response.ok || !result?.success) {
-    return Response.json({ success: false, message: "The upload failed. Please try again." }, { status: 502 })
+    // imgbb says why (for example "down for maintenance"), so we show that to the user
+    const reason = typeof result?.error?.message === "string" ? ` (${result.error.message})` : ""
+    return Response.json({ success: false, message: `The image service could not save the picture${reason}. Please try again later.` }, { status: 502 })
   }
   return Response.json({ success: true, url: result.data.display_url as string })
 }

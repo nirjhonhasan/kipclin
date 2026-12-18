@@ -1,12 +1,14 @@
 import { OperatorCard } from "@/components/admin/operator-card"
 import { OperatorForm } from "@/components/admin/operator-form"
+import { PromoteCustomer } from "@/components/admin/promote-customer"
+import { getCustomers } from "@/lib/admin-operators"
 import { getOperators } from "@/lib/api"
 
 export const metadata = { title: "Operators | KipClin" }
 
 // Operator management (ADM-03): add, activate, deactivate, delete and see each operator's work.
 export default async function AdminOperatorsPage() {
-  const operators = await getOperators()
+  const [operators, customers] = await Promise.all([getOperators(), getCustomers()])
   const active = operators.filter((operator) => operator.isActive).length
 
   return (
@@ -15,6 +17,7 @@ export default async function AdminOperatorsPage() {
       <p className="mt-1 text-muted-foreground">{operators.length} {operators.length === 1 ? "operator" : "operators"} · {active} active</p>
 
       <OperatorForm />
+      <PromoteCustomer customers={customers} />
 
       {operators.length === 0 ? (
         <div className="mt-6 rounded-2xl border border-dashed border-deep/30 p-10 text-center">

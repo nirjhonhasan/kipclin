@@ -6,6 +6,7 @@ import { FormError } from "@/components/auth/form-error"
 import { FormField } from "@/components/auth/form-field"
 import { SubmitButton } from "@/components/auth/submit-button"
 import type { ProfileUser } from "@/components/profile/profile-view"
+import { Spotlight } from "@/components/profile/mouse-effects"
 import { SavedMessage } from "@/components/profile/saved-message"
 import { Stagger, StaggerItem } from "@/components/stagger"
 import { authClient } from "@/lib/auth-client"
@@ -38,7 +39,8 @@ export function ProfileForm({ user }: { user: ProfileUser }) {
   }
 
   return (
-    <Stagger className="rounded-3xl bg-card p-6 shadow-sm ring-1 ring-foreground/10 sm:p-8">
+    <Spotlight className="rounded-3xl bg-card p-6 shadow-sm ring-1 ring-foreground/10 sm:p-8">
+    <Stagger>
       <StaggerItem className="flex items-center gap-3">
         <span className="grid size-11 place-items-center rounded-xl bg-primary text-primary-foreground">
           <UserRound className="size-5" />
@@ -66,5 +68,6 @@ export function ProfileForm({ user }: { user: ProfileUser }) {
         </StaggerItem>
       </form>
     </Stagger>
+    </Spotlight>
   )
 }
